@@ -140,16 +140,23 @@
   left: 0;
   width: 340px;
   aspect-ratio: 660 / 511;
-  background: url("../images/about/paper-card.png") center / 100% 100% no-repeat;
   border: none;
   border-radius: 0;
   box-shadow: none;
   padding: 0;
-  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.18));
   transform: rotate(-3deg);
   z-index: 3;
   cursor: pointer;
   transition: transform 0.3s ease;
+}
+
+.doily-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/about/paper-card.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.18));
+  z-index: -1;
 }
 
 .doily-card:hover {
