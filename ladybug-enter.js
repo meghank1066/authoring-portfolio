@@ -106,8 +106,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const card = document.querySelector('.doily-card');
   const photo = document.querySelector('.polaroid-photo');
 
-  card.addEventListener('click', () => card.classList.toggle('on-top'));
-  photo.addEventListener('click', () => card.classList.remove('on-top'));
+  card?.addEventListener('click', () => card.classList.toggle('on-top'));
+  photo?.addEventListener('click', () => card?.classList.remove('on-top'));
 
 
    // image lightbox

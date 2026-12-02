@@ -192,6 +192,9 @@ const errorBox = document.getElementById('error');
 
 let card = createVisitor();
 
+// true while the landing "sign to enter" gate is showing (homepage only)
+let gateActive = false;
+
 
 // asynchronous function to fetch all saved sightings from the backend api and render them
 async function loadCards() {
@@ -296,6 +299,7 @@ if (openBtn) openBtn.onclick = openEditor;
 
 document.getElementById('back').onclick = () => {
   editor.classList.remove('open');
+  if (gateActive) leaveGate(); // only shows on the gate if saving failed
 };
 
 
@@ -358,6 +362,13 @@ document.getElementById('clear').onclick = () => {
 document.getElementById('save').onclick = async () => {
   errorBox.hidden = true;
 
+  // on the landing gate they have to actually sign before they can enter
+  if (gateActive && !card.strokes.length) {
+    errorBox.textContent = 'Sign the card on the line to enter the meadow.';
+    errorBox.hidden = false;
+    return;
+  }
+
   const saveButton = document.getElementById('save');
   saveButton.disabled = true;
 
@@ -397,18 +408,24 @@ document.getElementById('save').onclick = async () => {
     }
 
     // endpoints return success without a response body.
-        if (data?._id) localStorage.setItem('mySightingId', data._id);
+    if (data?._id) {
+      try { localStorage.setItem('mySightingId', data._id); } catch {}
+    }
 
     if (gallery && data) gallery.insertAdjacentHTML('afterbegin', cardHTML(data));
     if (empty) empty.hidden = true;
 
     editor.classList.remove('open');
+    if (gateActive) leaveGate();
     if (!data) await loadCards();
 
   } catch (err) {
     errorBox.textContent = err.message;
     errorBox.hidden = false;
-    document.getElementById('back').hidden = false; // let them through if saving fails
+    // let them through if saving fails
+    const back = document.getElementById('back');
+    back.hidden = false;
+    if (gateActive) back.textContent = 'Enter anyway →';
   } finally {
     saveButton.disabled = false;
   }
@@ -482,14 +499,32 @@ document.addEventListener('mouseout', (event) => {
 
 loadCards();
 
-// for static
-if (document.body.hasAttribute('data-gate') && !localStorage.getItem('mySightingId')) {
-  document.getElementById('back').hidden = true;
-  openEditor();
+// landing gate - on pages with <body data-gate> (the homepage), first-time visitors
+// sign a card before they can enter. skipped if they've already signed in this
+// browser, or were let through this session because saving failed
+function hasEntered() {
+  try {
+    return Boolean(localStorage.getItem('mySightingId') || sessionStorage.getItem('meadowEntered'));
+  } catch {
+    return true; // storage blocked: can't remember them, so don't trap them on every visit
+  }
 }
 
-//for non static version
-// if (document.body.hasAttribute('data-gate') && !localStorage.getItem('mySightingId')) {
-//   document.getElementById('back').hidden = true;
-//   openEditor();
-// }
+function openGate() {
+  gateActive = true;
+  document.getElementById('back').hidden = true;
+  openEditor();
+  editor.querySelector('.editor-sub').textContent = 'Sign the visitor log to enter the meadow.';
+  document.getElementById('save').textContent = 'Sign & enter →';
+  document.documentElement.classList.add('gate-open');
+}
+
+function leaveGate() {
+  gateActive = false;
+  try { sessionStorage.setItem('meadowEntered', '1'); } catch {}
+  document.documentElement.classList.remove('gate-open');
+}
+
+if (document.body.hasAttribute('data-gate') && !hasEntered()) {
+  openGate();
+}

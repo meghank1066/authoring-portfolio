@@ -2,7 +2,7 @@
   "projects": [
     {
       "slug": "sporex-mould-identification",
-      "title": "SPOREX",
+      "title": "SPOREX — A Mould Identification Tool",
       "description": "A web application developed for the Asthma Society of Ireland to help users identify mould types and health risks.",
       "image": "images/sporex/sporexcover.gif",
       "href": "sporex.html",
@@ -15,7 +15,7 @@
     },
     {
       "slug": "nexspace-vr",
-      "title": "NexSpace VR",
+      "title": "NEXSPACE — A Virtual Reality Experience",
       "description": "An immersive virtual reality experience built for Meta Quest using Unity and C#.",
       "image": "images/nexspace/nexspace.gif",
       "href": "nexspace.html",
@@ -28,7 +28,7 @@
     },
     {
       "slug": "velora-dublin-bike-app",
-      "title": "Velora",
+      "title": "Dublin Bikes - Mobile App Redesign",
       "description": "A mobile cycling application designed to help Dublin commuters locate bike stations and plan routes.",
       "image": "images/velora/velora.gif",
       "href": "velora.html",
@@ -41,7 +41,7 @@
     },
     {
       "slug": "nintendo-switch-ui",
-      "title": "Nintendo UX",
+      "title": "Nintendo UX/UI Redesign",
       "description": "Reimagining navigation, discoverability and accessibility across Nintendo's gaming ecosystem.",
       "image": "images/nintendo/nintendo.gif",
       "href": "nintendo.html",

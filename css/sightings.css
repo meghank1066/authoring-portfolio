@@ -184,7 +184,7 @@
 }
 
 .vcard[data-color="teal"] .sig path {
-  stroke: #f5ebec;
+  stroke: var(--ink);
 }
 
 .gallery .vcard:hover {
@@ -301,7 +301,7 @@
 
 .vcard .sig path {
   fill: none;
-  stroke: white;
+  stroke: var(--ink);
   stroke-width: 0.010;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -536,6 +536,12 @@
   font-size: 1rem;
 }
 
+
+/* landing gate: lock the page behind the card while it's open */
+html.gate-open,
+html.gate-open body {
+  overflow: hidden;
+}
 
 /* homepage fix */
 #previewSlot {
