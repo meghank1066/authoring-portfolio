@@ -30,7 +30,7 @@ async function loadProjects() {
 
       card.innerHTML = `
         <div class="item-image-wrapper">
-          <img src="${project.image}" alt="${project.title} Preview" />
+          <img src="${project.image}" alt="${project.title}" class="${project.imageClass || ''}">
         </div>
 
         <div class="card-header">

@@ -14,6 +14,20 @@
       ]
     },
     {
+  "slug": "social-media-comment-accessibility",
+  "title": "Social Media Comment Accessibility — Instagram vs. TikTok",
+  "description": "Team-led comparative UX research presentation evaluating comment section accessibility on Instagram and TikTok for iOS VoiceOver screen-reader users across information, navigation, interaction, and comment structure.",
+  "image": "images/accessibility/accessibility-cover.png",
+  "imageClass": "slide-cover",
+  "href": "social-media-accessibility.html",
+  "badge": "UX Research",
+  "metrics": [
+    { "value": "iOS VoiceOver", "label": "Screen-Reader Testing" },
+    { "value": "8 Tasks", "label": "WCAG 2.2 Evaluation" },
+    { "value": "Team Lead", "label": "Research & Slide Design" }
+  ]
+},
+    {
       "slug": "nexspace-vr",
       "title": "NEXSPACE — A Virtual Reality Experience",
       "description": "An immersive virtual reality experience built for Meta Quest using Unity and C#.",
