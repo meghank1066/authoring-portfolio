@@ -118,6 +118,7 @@ body {
 }
 
 .node {
+  flex-shrink: 0; /* keep the circle round when a label is long */
   width: 16px;
   height: 16px;
   border-radius: 50%;

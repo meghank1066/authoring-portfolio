@@ -6,7 +6,7 @@
     --accent: #B5222F;
     --hover-bg: rgba(255, 255, 255, 0.35);
     --card-bg: #FFFBF4;
-    --date: #6B6850;
+    --date: #64614B; /* was #6B6850, darkened to pass WCAG AA (4.66:1 on pink) */
     --text-primary: #2B2A1E;
     --text-muted: #5E6B3A;
     --text-light: #F1EBD8;
@@ -96,6 +96,14 @@ body {
     border-radius: 50%;
     object-fit: cover;
     cursor: pointer;
+}
+
+/* bee + flower logo replaces the ladybug gif: no circle crop so the scribbles aren't clipped */
+.logo-mark {
+    width: 96px;
+    height: 96px;
+    border-radius: 0;
+    object-fit: contain;
 }
 
 .sidebar-img {
@@ -1130,6 +1138,11 @@ body.recruiter-mode .projects-grid {
 .item-image-wrapper img.slide-cover {
     object-fit: contain;
     background: #fff;
+}
+
+/* show the whole cover (no crop) for square-ish mockups like Velora */
+.item-image-wrapper img.contain-cover {
+    object-fit: contain;
 }
 
 

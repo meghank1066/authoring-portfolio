@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meghan Rose — How I Built This Site</title>
+  <link rel="stylesheet" href="css/sporex.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/build.css" />
+  <link rel="icon" type="image/svg+xml" href="images/favicon-bee.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-bee.png">
+</head>
+
+<body>
+  <aside class="sidebar-nav">
+    <header class="brand">
+      <img class="logo logo-mark" src="images/logo-bee-flower.svg" alt="Meghan Keightley logo: a bee and a flower">
+      <a class="title" href="index.html">Meghan Keightley</a>
+      <p class="subtitle">MSc Interactive Digital Media &amp; Computer Science @ Trinity</p>
+      <p class="bio">I’m a designer at heart, a builder by nature and curious about what’s possible :) Open to
+        opportunities from September 2027.</p>
+    </header>
+    <nav class="nav1">
+      <p class="sidebar-label">Explore</p>
+      <ul class="nav-links">
+        <li><a href="index.html">Home <span class="arrow">→</span></a></li>
+        <li><a href="about.html">About<span class="arrow">→</span></a></li>
+        <li><a href="playground.html">Ladybug Sightings<span class="arrow">→</span></a></li>
+      </ul>
+    </nav>
+    <img class="sidebar-img" src="images/cat-window.PNG" alt="A cat sitting in a window">
+    <div class="sidebar-socials">
+      <a href="https://github.com/meghank1066" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/meghankeightley/" target="_blank">LinkedIn</a>
+      <a href="resume/MeghanKeightley-UXDesign.pdf" target="_blank">Resume</a>
+    </div>
+  </aside>
+  <!-- vertical version -->
+  <aside class="sidebar">
+    <div class="timeline-line"></div>
+    <div class="v-ladybug-marker" id="vLadybugMarker">
+    </div>
+    <nav class="timeline-nav">
+      <a href="#context" class="timeline-item active">
+        <span class="node"></span>
+        <span class="label">01. ORIGINS</span>
+      </a>
+      <a href="#problem" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">02. CONCEPT</span>
+      </a>
+      <a href="#research" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">03. ITERATIONS</span>
+      </a>
+      <a href="#testing" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">04. TESTING</span>
+      </a>
+      <a href="#solution" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">05. TOKENS</span>
+      </a>
+      <a href="#reflection" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">06. NEXT</span>
+      </a>
+    </nav>
+  </aside>
+  <main class="main-wrapper">
+    <div class="content-container">
+      <a href="index.html" class="back-link">&larr; BACK TO HOME</a>
+      <header class="compact-header-card">
+        <h1 class="project-title">How I Built This Site — A Portfolio in Iterations</h1>
+        <p class="project-tagline">
+          I rebuilt my portfolio as a design portfolio: somewhere to show my personality as much as my projects.
+          It started as my Authoring for Digital Media assignment and became the site I use for job applications.
+        </p>
+      </header>
+      <div class="carddata-card">
+        <div class="card-grid">
+          <div class="card-group">
+            <span class="card-label">PROJECT TYPE</span>
+            <span class="card-value">Personal Portfolio · Module Assignment</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">TIMELINE</span>
+            <span class="card-value">October 2026 – Present</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">ROLE</span>
+            <span class="card-value">Designer &amp; Developer (Solo)</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">STACK</span>
+            <span class="card-value">HTML · CSS · JavaScript · Node.js · Express · MongoDB</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">TOOLS</span>
+            <span class="card-value">Figma · Procreate · W3C Validators</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">GRADE</span>
+            <span class="card-value">91% · CS7026 Authoring for Digital Media</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="case-study-section" id="context">
+        <h2 class="section-number-title">Where It Started</h2>
+        <p class="body-text">
+          My original portfolio, meghankeightley.site, was built around 3D models. It looked impressive in a
+          screenshot, but it was slow to load, unresponsive on smaller screens and hard to navigate. It showed off
+          what I could build, not how I think. You can still see it at
+          <a href="https://meghanrose.dev" target="_blank" rel="noopener">meghanrose.dev</a>.
+        </p>
+        <p class="body-text">
+          For this version I flipped the priorities: performance and accessibility first, with personality coming
+          from small, hand-made details instead of heavy effects.
+        </p>
+      </article>
+
+      <article class="case-study-section" id="problem">
+        <h2 class="section-number-title">Concept &amp; Layout</h2>
+        <p class="body-text">
+          The ladybug theme came from a game analysis paper I wrote on the arcade game <em>Lady Bug</em>. It linked
+          two things I care about: bugs in code and gardens. On this site I'm the gardener, finding and fixing bugs.
+        </p>
+        <ul class="body-text">
+          <li><strong>Side navigation, not a top bar:</strong> it reads like a garden path and keeps Home, About and
+            Ladybug Sightings one click away on every page.</li>
+          <li><strong>Hub-style homepage:</strong> project cards instead of a list of links, so the work is the
+            first thing you see.</li>
+          <li><strong>Small personal touches:</strong> a scrapbook About page, patch notes as a mini journal, a
+            visitor log where you leave your own ladybug and animations I drew in Procreate.</li>
+          <li><strong>Type and colour:</strong> Gelica for its warmth and readability. I started with red and green,
+            but the green (#6A6A44) felt too harsh, so I moved to a pale pink that lets the deep red stand out.</li>
+        </ul>
+      </article>
+
+      <article class="case-study-section" id="research">
+        <h2 class="section-number-title">Iterations</h2>
+        <p class="body-text">Every date comes from the site's commit history.</p>
+        <ol class="iteration-list">
+          <li class="iteration">
+            <span class="iteration-date">6 – 19 OCT</span>
+            <span class="iteration-title">Wireframe to layout</span>
+            <p class="body-text">Planned the pages in Figma, then built the side-panel layout from the wireframe.</p>
+          </li>
+          <li class="iteration">
+            <span class="iteration-date">21 OCT</span>
+            <span class="iteration-title">Starting again</span>
+            <p class="body-text">Redesigned from scratch, cut an animation that wasn't earning its place and
+              introduced the ladybug theme.</p>
+          </li>
+          <li class="iteration">
+            <span class="iteration-date">27 OCT</span>
+            <span class="iteration-title">Personality, backed by data</span>
+            <p class="body-text">Added the scrapbook About page, the Ladybug Sightings visitor log (Node, Express and
+              MongoDB) and project cards generated from one JSON file.</p>
+          </li>
+          <li class="iteration">
+            <span class="iteration-date">28 OCT – 2 NOV</span>
+            <span class="iteration-title">Validation and mobile fixes</span>
+            <p class="body-text">Ran every page through the W3C validators, fixed missing alt text and invalid
+              markup, then fixed a mobile zoom bug people reported.</p>
+          </li>
+          <li class="iteration">
+            <span class="iteration-date">16 NOV – 11 DEC</span>
+            <span class="iteration-title">Recruiter Mode, feedback and a new mark</span>
+            <p class="body-text">Added a quick CV-style view for recruiters, acted on grading feedback with clearer
+              headings and swapped the animated ladybug for a hand-drawn bee and flower.</p>
+          </li>
+        </ol>
+      </article>
+
+      <article class="case-study-section" id="testing">
+        <h2 class="section-number-title">How Did Users Find It?</h2>
+        <p class="body-text">
+          I tested the site with friends, both in person and virtually and asking what they liked, what
+          confused them and what they'd change. Two pieces of feedback shaped the current version.
+        </p>
+        <ul class="body-text">
+          <li><strong>The animated project cards were distracting.</strong> The moving covers pulled attention away
+            from the projects themselves, so I removed them and kept the animation for the small details instead.</li>
+          <li><strong>The theme wasn't clear.</strong> The ladybug and garden idea made sense to me but not to
+            everyone, so I now explain it, starting with this page.</li>
+        </ul>
+        <p class="body-text">
+          People also reported a zoom bug on mobile, which I fixed. It was a good reminder that the details I'm most
+          attached to aren't always the ones that help people use the site.
+        </p>
+      </article>
+
+      <article class="case-study-section" id="solution">
+        <h2 class="section-number-title">Design Tokens &amp; Accessibility</h2>
+        <p class="body-text">
+          Every colour is a CSS custom property defined once and reused everywhere, so one edit updates the whole
+          site. When I audited them for contrast, one failed: the date colour in the patch notes sat at 4.20 : 1.
+          Darkening it a shade brought it to 4.66 : 1 with no visible change.
+        </p>
+        <div class="palette-panel">
+        <div class="token-grid">
+          <div class="token">
+            <div class="token-swatch" style="background-color: #F7D6DD;"></div>
+            <div class="token-meta">
+              <span class="token-name">--background-color</span>
+              <span class="token-hex">#F7D6DD</span>
+              <span class="token-ratio">Page background</span>
+            </div>
+          </div>
+          <div class="token">
+            <div class="token-swatch" style="background-color: #2B2A1E;"></div>
+            <div class="token-meta">
+              <span class="token-name">--text</span>
+              <span class="token-hex">#2B2A1E</span>
+              <span class="token-ratio">10.75 : 1</span>
+            </div>
+          </div>
+          <div class="token">
+            <div class="token-swatch" style="background-color: #B5222F;"></div>
+            <div class="token-meta">
+              <span class="token-name">--accent</span>
+              <span class="token-hex">#B5222F</span>
+              <span class="token-ratio">4.83 : 1</span>
+            </div>
+          </div>
+          <div class="token">
+            <div class="token-swatch" style="background-color: #FFFBF4;"></div>
+            <div class="token-meta">
+              <span class="token-name">--card-bg</span>
+              <span class="token-hex">#FFFBF4</span>
+              <span class="token-ratio">Cards and panels</span>
+            </div>
+          </div>
+          <div class="token">
+            <div class="token-swatch" style="background-color: #64614B;"></div>
+            <div class="token-meta">
+              <span class="token-name">--date</span>
+              <span class="token-hex">#64614B</span>
+              <span class="token-ratio">4.66 : 1 (was 4.20)</span>
+            </div>
+          </div>
+        </div>
+        <table class="contrast-table">
+          <caption>CONTRAST ON THE PINK BACKGROUND (WCAG 2.2 AA NEEDS 4.5 : 1)</caption>
+          <thead>
+            <tr>
+              <th scope="col">TOKEN</th>
+              <th scope="col">RATIO</th>
+              <th scope="col">RESULT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>--text</td><td>10.75 : 1</td><td>Pass (AAA)</td></tr>
+            <tr><td>--accent</td><td>4.83 : 1</td><td>Pass (AA)</td></tr>
+            <tr><td>--date (before)</td><td>4.20 : 1</td><td>Fail</td></tr>
+            <tr><td>--date (after)</td><td>4.66 : 1</td><td>Pass (AA)</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="stat-list">
+          <div class="stat-item">
+            <span class="stat-number">91%</span>
+            <span class="stat-text">grade for this site, an assignment worth 30% of the module.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">59</span>
+            <span class="stat-text">commits from the first wireframe to now.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1</span>
+            <span class="stat-text">JSON file drives every project card.</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-study-section" id="reflection">
+        <h2 class="section-number-title">What I'd Do Next</h2>
+        <p class="body-text">
+          For the next iteration I'd rebuild the site in Astro with TypeScript. Astro sends plain HTML by default and
+          only loads JavaScript where a page needs it so the site stays fast and responsive even as it grows.
+        </p>
+        <ul class="body-text">
+          <li><strong>Bring back 3D properly:</strong> load models only where they add something so they run
+            smoothly instead of slowing the whole site down like my old portfolio.</li>
+          <li><strong>Shared components:</strong> turn repeated pieces like the case-study header and stats into
+            reusable components with all the colour tokens in one file.</li>
+          <li><strong>A dark mode:</strong> the pink is quite bright and because every colour is already a token,
+            a dark theme is mostly a matter of swapping values.</li>
+          <li><strong>More projects</strong> as I finish them plus reduced-motion support and a full VoiceOver
+            pass.</li>
+        </ul>
+        <p class="body-text">
+          The lesson from my old portfolio still stands: an effect is only worth adding if the site stays fast and
+          easy to use.
+        </p>
+      </article>
+
+      <footer class="footer">
+        <div class="footer-top">
+          <div class="footer-nav-left">
+            <span>YOUR DESTINATION &darr;</span>
+            <a href="about.html">about me</a>
+            <a href="playground.html">ladybug sightings</a>
+          </div>
+          <div class="footer-nav-right">
+            <a href="#top">&uarr; BACK TO TOP</a>
+          </div>
+        </div>
+        <div class="footer-center">
+          <img class="footer-img" src="images/garden.PNG" alt="The garden">
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Meghan Rose K. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  </main>
+  <script src="ladybug-enter.js"></script>
+</body>
+
+</html>

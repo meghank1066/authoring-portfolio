@@ -77,6 +77,12 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
 
+        // at the bottom of the page, light up the last section even if it's short
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom && sections.length) {
+          currentSectionId = sections[sections.length - 1].getAttribute("id");
+        }
+
         steps.forEach(step => {
           const targetSection = step.getAttribute("href").substring(1);
           if (targetSection === currentSectionId) {

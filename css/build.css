@@ -1,0 +1,213 @@
+/* "How I built this site" page: design token swatches + iteration timeline */
+
+.token-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 1.5rem 0;
+}
+
+.token {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(43, 42, 30, 0.15);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.token-swatch {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    border-bottom: 1px solid rgba(43, 42, 30, 0.12);
+}
+
+.token-meta {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.token-name,
+.token-hex,
+.token-ratio,
+.iteration-date {
+    font-family: "Space Mono", monospace;
+}
+
+.token-name {
+    font-size: 0.8rem;
+    color: var(--text-primary);
+}
+
+.token-hex {
+    font-size: 0.75rem;
+    color: var(--history);
+}
+
+.token-ratio {
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    margin-top: 4px;
+}
+
+.contrast-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0 1.5rem;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 0.95rem;
+}
+
+.contrast-table caption {
+    text-align: left;
+    padding-bottom: 0.5rem;
+    font-family: "Space Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+}
+
+.contrast-table th,
+.contrast-table td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(43, 42, 30, 0.12);
+}
+
+.contrast-table th {
+    font-family: "Space Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+}
+
+.contrast-table tr:last-child td {
+    border-bottom: none;
+}
+
+.iteration-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    border-left: 2px solid var(--accent);
+}
+
+.iteration {
+    position: relative;
+    padding: 0 0 1.5rem 1.5rem;
+}
+
+.iteration::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--accent);
+}
+
+.iteration-date {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--date);
+}
+
+.iteration-title {
+    display: block;
+    font-size: 1.15rem;
+    margin: 2px 0 4px;
+}
+
+.iteration p {
+    margin: 0;
+    line-height: 1.55;
+}
+
+.build-mark {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+}
+
+.build-mark img {
+    width: 140px;
+    height: 140px;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* shared case-study helpers (also used on dkit-fashion-society.html) */
+.carddata-card .card-value a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.photo-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 1.5rem 0;
+}
+
+.photo-row img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+@media (max-width: 700px) {
+    .photo-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.case-study-section .body-text a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* thin frame around the colour palette + contrast table */
+.palette-panel {
+    border: 1px solid rgba(43, 42, 30, 0.35);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 1.5rem 0;
+}
+
+.palette-panel .token-grid {
+    margin-top: 0;
+}
+
+.palette-panel .contrast-table {
+    margin-bottom: 0;
+    border: 1px solid rgba(43, 42, 30, 0.2);
+}
+
+.palette-panel .token-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.palette-panel .token-name {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+    .palette-panel .token-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
