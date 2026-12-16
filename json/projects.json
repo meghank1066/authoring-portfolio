@@ -2,8 +2,8 @@
   "projects": [
     {
       "slug": "how-i-built-this-site",
-      "title": "How I Built This Site — A Portfolio in Iterations",
-      "description": "The story of this portfolio across 59 commits: design tokens, a contrast audit, a JSON-driven layout and what I threw away along the way.",
+      "title": "How I Built This Site — My Portfolio in Iterations",
+      "description": "The story of this portfolio across numerous commits featuring design tokens, a contrast audit, a JSON-driven layout and what I threw away along the way.",
       "image": "images/how-i-built-this-cover.png",
       "href": "how-i-built-this.html",
       "badge": "Design System",
