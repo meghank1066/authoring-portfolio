@@ -61,6 +61,10 @@
         <span class="node"></span>
         <span class="label">05. REFLECTION</span>
       </a>
+      <a href="#redesign" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">06. REDESIGN</span>
+      </a>
     </nav>
   </aside>
   <main class="main-wrapper">
@@ -235,6 +239,58 @@
           integrate a direct "Request a Callback" feature, connecting users with
           healthcare support when environmental risk levels spike.
         </p>
+      </article>
+      <article class="case-study-section" id="redesign">
+        <h2 class="section-number-title">Redesign</h2>
+        <p class="body-text">
+          After we handed SPOREX in, I went back and redesigned the interface in Figma. The app we shipped
+          used green for almost everything, including bad readings, so colour didn't tell users anything.
+          I rebuilt every screen around the Asthma Society of Ireland's blue and gave colour one job each:
+          blue for the brand, red when mould is found and green when the chance of mould is low.
+        </p>
+        <div class="stat-list">
+          <div class="stat-item">
+            <span class="stat-number">82</span>
+            <span class="stat-text">screens redesigned, 41 in light mode and 41 in dark mode, matching the app we
+              shipped.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">616</span>
+            <span class="stat-text">prototype links, so every screen, nav tab and pop-up can be clicked
+              through.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">18</span>
+            <span class="stat-text">colour roles shared by both themes, set up as Figma variables so light and dark
+              mode stay in sync.</span>
+          </div>
+        </div>
+        <div class="stat-list">
+          <div class="stat-item">
+            <span class="stat-number">7.7:1</span>
+            <span class="stat-text">contrast for dark text on the Asthma Society blue, well above the 4.5:1 that
+              WCAG AA asks for. White text on the same blue would only reach 2.5:1.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">5:1</span>
+            <span class="stat-text">contrast for white text on both the red "Mould Detected" and green "Low Chance
+              of Mould" banners.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1</span>
+            <span class="stat-text">brand colour, the Asthma Society of Ireland's blue, in place of the app's
+              original greens.</span>
+          </div>
+        </div>
+        <h3 class="body-text">Try the prototype</h3>
+        <p class="body-text">
+          Click through the redesigned app below. It starts on the splash screen, and the switch in
+          Settings &rarr; App Customisation flips between light and dark mode.
+        </p>
+        <iframe class="veloraplaceholderImage" title="Clickable SPOREX prototype in Figma"
+          style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="600"
+          src="https://embed.figma.com/proto/9gULsDlMH9kWDBM6ryQqm6/SPOREX_Prototype?node-id=188-2644&p=f&scaling=scale-down&content-scaling=fixed&page-id=188%3A2642&starting-point-node-id=188%3A2644&embed-host=share"
+          allowfullscreen></iframe>
       </article>
       <footer class="footer">
         <div class="footer-top">
