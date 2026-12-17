@@ -45,11 +45,11 @@ const insects = {
     nicknames: ['Sparky fly', 'Lumen one', 'Beacon of light', 'Twilight sky', 'Dusky']
   },
 
- gardener: {
-  names: ['meghan', 'rose', 'caretaker'],
-  color: 'teal',
-  nicknames: ['Meg', 'Meghan', 'Rose', 'Meghan Rose']
-}
+//  gardener: {
+//   names: ['meghan', 'rose', 'caretaker'],
+//   color: 'teal',
+//   nicknames: ['Meg', 'Meghan', 'Rose', 'Meghan Rose']
+// }
 };
 
 // master list of all valid color variants supported across the meadow
