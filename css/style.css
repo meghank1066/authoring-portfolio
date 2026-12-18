@@ -1140,6 +1140,26 @@ body.recruiter-mode .projects-grid {
     background: #fff;
 }
 
+/* zoom in on covers with a lot of empty margin (e.g. DKIT Fashion Society mockup) */
+.item-image-wrapper img.zoom-cover {
+    transform: scale(1.35);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-item:hover .item-image-wrapper img.zoom-cover {
+    transform: scale(1.4);
+}
+
+/* gentle zoom for covers with a small margin (e.g. NexSpace) */
+.item-image-wrapper img.zoom-cover-sm {
+    transform: scale(1.15);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-item:hover .item-image-wrapper img.zoom-cover-sm {
+    transform: scale(1.18);
+}
+
 /* show the whole cover (no crop) for square-ish mockups like Velora */
 .item-image-wrapper img.contain-cover {
     object-fit: contain;

@@ -71,7 +71,8 @@
       "slug": "nexspace-vr",
       "title": "NEXSPACE — A Virtual Reality Experience",
       "description": "An immersive virtual reality experience built for Meta Quest using Unity and C#.",
-      "image": "images/nexspace/nexspace-cover-lilac.png",
+      "image": "images/nexspace/nexspace-cover-v2.png",
+      "imageClass": "zoom-cover-sm",
       "href": "nexspace.html",
       "badge": "VR Project",
       "metrics": [
@@ -93,7 +94,8 @@
       "slug": "velora-dublin-bike-app",
       "title": "Dublin Bikes - Mobile App Redesign",
       "description": "A mobile cycling application designed to help Dublin commuters locate bike stations and plan routes.",
-      "image": "images/velora/velora-cover-project.png",
+      "image": "images/velora/velora-cover-zoomed-out.png",
+      "imageClass": "contain-cover",
       "href": "velora.html",
       "badge": "Mobile App",
       "metrics": [
@@ -115,7 +117,8 @@
       "slug": "dkit-fashion-society",
       "title": "DkIT Fashion Society — Building a Student Community",
       "description": "Founded and led DkIT's first Fashion Society, then designed and built its full-stack website so the committee could run it themselves.",
-      "image": "images/dkitfs/dkitfs-cover-new2.png",
+      "image": "images/dkitfs/dkitfs-cover-macbook-centered.png",
+      "imageClass": "zoom-cover",
       "href": "dkit-fashion-society.html",
       "badge": "Founder & Web",
       "metrics": [
