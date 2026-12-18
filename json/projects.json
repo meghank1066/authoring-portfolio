@@ -1,6 +1,28 @@
 {
   "projects": [
     {
+      "slug": "sporex-mould-identification",
+      "title": "SPOREX — A Mould Identification Tool",
+      "description": "A web application developed for the Asthma Society of Ireland to help users identify mould types and health risks.",
+      "image": "images/sporex_new/sporex-cover-fresh.png",
+      "href": "sporex.html",
+      "badge": "Client Project",
+      "metrics": [
+        {
+          "value": "50+",
+          "label": "User Testers"
+        },
+        {
+          "value": "AI + IoT",
+          "label": "Integrated System"
+        },
+        {
+          "value": "Real-Time",
+          "label": "Environmental Monitoring"
+        }
+      ]
+    },
+    {
       "slug": "how-i-built-this-site",
       "title": "How I Built This Site — My Portfolio in Iterations",
       "description": "The story of this portfolio across numerous commits featuring design tokens, a contrast audit, a JSON-driven layout and what I threw away along the way.",
@@ -46,32 +68,10 @@
       ]
     },
     {
-      "slug": "sporex-mould-identification",
-      "title": "SPOREX — A Mould Identification Tool",
-      "description": "A web application developed for the Asthma Society of Ireland to help users identify mould types and health risks.",
-      "image": "images/sporex_new/sporex-cover-fresh.png",
-      "href": "sporex.html",
-      "badge": "Client Project",
-      "metrics": [
-        {
-          "value": "50+",
-          "label": "User Testers"
-        },
-        {
-          "value": "AI + IoT",
-          "label": "Integrated System"
-        },
-        {
-          "value": "Real-Time",
-          "label": "Environmental Monitoring"
-        }
-      ]
-    },
-    {
       "slug": "nexspace-vr",
       "title": "NEXSPACE — A Virtual Reality Experience",
       "description": "An immersive virtual reality experience built for Meta Quest using Unity and C#.",
-      "image": "images/nexspace/nexspace-cover-plain.png",
+      "image": "images/nexspace/nexspace-cover-new.png",
       "href": "nexspace.html",
       "badge": "VR Project",
       "metrics": [
@@ -90,24 +90,24 @@
       ]
     },
     {
-      "slug": "nintendo-switch-ui",
-      "title": "Nintendo UX/UI Redesign",
-      "description": "Reimagining navigation, discoverability and accessibility across Nintendo's gaming ecosystem.",
-      "image": "images/nintendo/nintendo-switch-cover.png",
-      "href": "nintendo.html",
-      "badge": "UI Redesign",
+      "slug": "velora-dublin-bike-app",
+      "title": "Dublin Bikes - Mobile App Redesign",
+      "description": "A mobile cycling application designed to help Dublin commuters locate bike stations and plan routes.",
+      "image": "images/velora/velora-cover-pro.png",
+      "href": "velora.html",
+      "badge": "Mobile App",
       "metrics": [
         {
-          "value": "Figma",
-          "label": "Interactive Prototype"
+          "value": "SwiftUI",
+          "label": "Native iOS UI"
         },
         {
-          "value": "UI/UX",
-          "label": "Interface Redesign"
+          "value": "Clustering",
+          "label": "Map Optimisation"
         },
         {
-          "value": "A11y",
-          "label": "Accessibility Focus"
+          "value": "API + GPS",
+          "label": "Live Data Integration"
         }
       ]
     },
@@ -115,7 +115,7 @@
       "slug": "dkit-fashion-society",
       "title": "DkIT Fashion Society — Building a Student Community",
       "description": "Founded and led DkIT's first Fashion Society, then designed and built its full-stack website so the committee could run it themselves.",
-      "image": "images/dkitfs/dkitfs-cover.png",
+      "image": "images/dkitfs/dkitfs-cover-editorial.png",
       "href": "dkit-fashion-society.html",
       "badge": "Founder & Web",
       "metrics": [
@@ -134,27 +134,26 @@
       ]
     },
     {
-      "slug": "velora-dublin-bike-app",
-      "title": "Dublin Bikes - Mobile App Redesign",
-      "description": "A mobile cycling application designed to help Dublin commuters locate bike stations and plan routes.",
-      "image": "images/velora/velora_final.png",
-      "href": "velora.html",
-      "badge": "Mobile App",
+      "slug": "nintendo-switch-ui",
+      "title": "Nintendo UX/UI Redesign",
+      "description": "Reimagining navigation, discoverability and accessibility across Nintendo's gaming ecosystem.",
+      "image": "images/nintendo/nintendo-cover-pro.png",
+      "href": "nintendo.html",
+      "badge": "UI Redesign",
       "metrics": [
         {
-          "value": "SwiftUI",
-          "label": "Native iOS UI"
+          "value": "Figma",
+          "label": "Interactive Prototype"
         },
         {
-          "value": "Clustering",
-          "label": "Map Optimisation"
+          "value": "UI/UX",
+          "label": "Interface Redesign"
         },
         {
-          "value": "API + GPS",
-          "label": "Live Data Integration"
+          "value": "A11y",
+          "label": "Accessibility Focus"
         }
-      ],
-      "imageClass": "contain-cover"
+      ]
     }
   ]
 }
