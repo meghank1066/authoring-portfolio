@@ -35,12 +35,12 @@ app.post('/api/sightings', async (req, res) => {
 
         const colours = [
             'red', 'yellow', 'purple', 'blue',
-            'green', 'pink', 'moss', 'teal'
+            'green', 'pink', 'moss'
         ];
 
         const insects = [
             'ladybug', 'bee', 'butterfly', 'dragonfly',
-            'grasshopper', 'spider', 'firefly', 'gardener'
+            'grasshopper', 'spider', 'firefly'
         ];
 
         if (

@@ -6,56 +6,51 @@ const insects = {
   ladybug: {
     names: ['ladybird', 'poppy', 'ember'],
     color: 'red',
-    nicknames: ['Scarlet Rose', 'Spotty One', 'Cherry Legs', 'Pepper Trail', 'Ruby Red Racer']
+    nicknames: ['Scarlet Rose', 'Spotty One', 'Cherry Legs', 'Pepper Trail', 'Ruby Red Racer', 'Dotty Dot', 'Polka Pal', 'Lucky Spots', 'Crimson Crumb', 'Little Lady']
   },
 
   bee: {
     names: ['honeybee', 'bumble', 'nectar'],
     color: 'yellow',
-    nicknames: ['Buzzy Bear', 'Sweet Zinger', 'Dusty Pollen', 'Honey Bee', 'Magic Beekeeper']
+    nicknames: ['Buzzy Bear', 'Sweet Zinger', 'Dusty Pollen', 'Honey Bee', 'Magic Beekeeper', 'Bumble Bean', 'Waggle Dancer', 'Honeycomb Hero', 'Fuzzy Buzzy', 'Nectar Ninja']
   },
 
   butterfly: {
     names: ['flutterby', 'swallowtail', 'monarch'],
     color: 'purple',
-    nicknames: ['Fluttershy', 'Cocoon snail', 'Velvet wings', 'Lunar doll', 'Petal wisp']
+    nicknames: ['Fluttershy', 'Cocoon snail', 'Velvet wings', 'Lunar doll', 'Petal wisp', 'Dreamy Drifter', 'Stained Glass', 'Powder Puff', 'Sunbeam Sailor', 'Pastel Flutter']
   },
 
   dragonfly: {
     names: ['darner', 'skimmer', 'damselfly'],
     color: 'blue',
-    nicknames: ['Fiesty Fellow', 'Glimmer Shimmer', 'Hover Lord', 'Firebeam rose']
+    nicknames: ['Fiesty Fellow', 'Glimmer Shimmer', 'Hover Lord', 'Firebeam rose', 'Pond Skipper', 'Sparkle Jet', 'Zippy Zoom', 'Lily Pad Pilot', 'Mirror Wing']
   },
 
   grasshopper: {
     names: ['hopper', 'cricket', 'katydid'],
     color: 'green',
-    nicknames: ['Cheeky Skipper ', 'Chirpy Green Guy', 'Little Hop', 'Springy Fate', 'Green Earworm']
+    nicknames: ['Cheeky Skipper ', 'Chirpy Green Guy', 'Little Hop', 'Springy Fate', 'Green Earworm', 'Clover Jumper', 'Hedgerow Hero', 'Bouncy Blade', 'Tiny Trampoline', 'Fiddle Legs']
   },
 
   spider: {
     names: ['weaver', 'orb', 'spinner'],
     color: 'pink',
-    nicknames: ['Little Webster', 'The Great Spindle', 'Silky webster', 'Black Dangle doll', 'Cobweb', 'Charlottes friend']
+    nicknames: ['Little Webster', 'The Great Spindle', 'Silky webster', 'Black Dangle doll', 'Cobweb', 'Charlottes friend', 'Dewdrop Dancer', 'Thread Wizard', 'Web Designer', 'Silk Stylist', 'Eight Little Legs']
   },
 
   firefly: {
     names: ['lantern', 'glowworm', 'flicker'],
     color: 'moss',
-    nicknames: ['Sparky fly', 'Lumen one', 'Beacon of light', 'Twilight sky', 'Dusky']
+    nicknames: ['Sparky fly', 'Lumen one', 'Beacon of light', 'Twilight sky', 'Dusky', 'Night Light', 'Glow Getter', 'Lantern Lou', 'Moonlit Muse', 'Flicker Fairy']
   },
 
-//  gardener: {
-//   names: ['meghan', 'rose', 'caretaker'],
-//   color: 'teal',
-//   nicknames: ['Meg', 'Meghan', 'Rose', 'Meghan Rose']
-// }
 };
 
 // master list of all valid color variants supported across the meadow
 const colours = [
   'red', 'purple', 'blue',
-  'green', 'pink', 'yellow', 'moss', 'teal'
+  'green', 'pink', 'yellow', 'moss'
 ];
 
 
@@ -64,16 +59,27 @@ function random(items) {
   return items[Math.floor(Math.random() * items.length)];
 }
 
+// remembers the last colour handed out so the same one never comes up twice in a row
+let lastColour = null;
+try { lastColour = localStorage.getItem('lastCardColour'); } catch {}
+
 // generates a fresh default visitor object with randomized traits
+// the colour is picked first (evenly across every colour), then the insect that matches it
 function createVisitor() {
-  const insect = random(Object.keys(insects));
+  const pool = colours.filter(c => c !== lastColour);
+  const color = random(pool);
+  lastColour = color;
+  try { localStorage.setItem('lastCardColour', color); } catch {}
+
+  const insect = Object.keys(insects).find(key => insects[key].color === color)
+    || random(Object.keys(insects));
   const details = insects[insect];
 
   return {
     insect,
     name: random(details.nicknames),
     insectName: random(details.names),
-    color: details.color,
+    color,
     strokes: []
   };
 }
@@ -119,7 +125,7 @@ function cardHTML(card) {
     });
 
   const insectLabel = card.insect || 'ladybug';
-  const color = card.color || details.color;
+  const color = colours.includes(card.color) ? card.color : details.color;
 
   return `
     <article class="vcard" data-color="${escapeHtml(color)}">
