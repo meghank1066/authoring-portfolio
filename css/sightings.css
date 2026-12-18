@@ -8,6 +8,7 @@
   --c-yellow: #fffcb1;
   --c-blue: #e3b3dd;
   --c-pink: #afa7ff;
+  --c-teal: #42979f; /* display only: Meghan's first gardener card */
   --background-color: #F7D6DD;
   --text: #2B2A1E;
   --ink: #1d1d1b;
@@ -176,6 +177,14 @@
 
 .vcard[data-color="pink"] {
   --c: var(--c-pink);
+}
+
+.vcard[data-color="teal"] {
+  --c: var(--c-teal);
+}
+
+.vcard[data-color="teal"] .sig path {
+  stroke: var(--ink);
 }
 
 .gallery .vcard:hover {

@@ -53,21 +53,41 @@ const colours = [
   'green', 'pink', 'yellow', 'moss'
 ];
 
+// colours kept only so old cards still show properly (e.g. Meghan's first gardener card).
+// they are not in the picker and new cards can't get them.
+const displayOnlyColours = ['teal'];
+
 
 // random helpers function to grab a random item from any given array
 function random(items) {
   return items[Math.floor(Math.random() * items.length)];
 }
 
-// remembers the last colour handed out so the same one never comes up twice in a row
+// colours of the cards already in the log, newest first (filled in by loadCards)
+let recentColours = [];
+// last colour this browser was given, used until the log has loaded
 let lastColour = null;
 try { lastColour = localStorage.getItem('lastCardColour'); } catch {}
 
+// how many of the newest cards a random colour has to differ from.
+// 4 covers the card beside it and the one above it in a grid up to 4 wide,
+// and still leaves 3 colours to choose from so the pattern never settles
+const RECENT_WINDOW = 4;
+
+// picks a random colour that none of the most recent cards have
+function pickFreshColour() {
+  const avoid = new Set(recentColours.slice(0, RECENT_WINDOW));
+  if (lastColour) avoid.add(lastColour);
+  let pool = colours.filter(c => !avoid.has(c));
+  if (!pool.length) pool = colours.filter(c => c !== recentColours[0]);
+  if (!pool.length) pool = colours;
+  return random(pool);
+}
+
 // generates a fresh default visitor object with randomized traits
-// the colour is picked first (evenly across every colour), then the insect that matches it
+// the colour is picked first, then the insect that matches it
 function createVisitor() {
-  const pool = colours.filter(c => c !== lastColour);
-  const color = random(pool);
+  const color = pickFreshColour();
   lastColour = color;
   try { localStorage.setItem('lastCardColour', color); } catch {}
 
@@ -125,7 +145,7 @@ function cardHTML(card) {
     });
 
   const insectLabel = card.insect || 'ladybug';
-  const color = colours.includes(card.color) ? card.color : details.color;
+  const color = (colours.includes(card.color) || displayOnlyColours.includes(card.color)) ? card.color : details.color;
 
   return `
     <article class="vcard" data-color="${escapeHtml(color)}">
@@ -197,6 +217,8 @@ const swatches = document.getElementById('swatches');
 const errorBox = document.getElementById('error');
 
 let card = createVisitor();
+let pickedColour = false; // true once the visitor taps a colour themselves
+let typedName = false;    // true once the visitor edits the nickname
 
 // true while the landing "sign to enter" gate is showing (homepage only)
 let gateActive = false;
@@ -219,6 +241,24 @@ async function loadCards() {
 
     gallery.innerHTML = items.map(cardHTML).join('');
     empty.hidden = items.length > 0;
+
+    recentColours = items.map(item => item.color);
+
+    // if the card being made would repeat a recent colour, swap it,
+    // unless the visitor picked that colour themselves
+    const avoid = recentColours.slice(0, RECENT_WINDOW);
+    if (card && !pickedColour && avoid.includes(card.color)) {
+      const fresh = createVisitor();
+      card.insect = fresh.insect;
+      card.insectName = fresh.insectName;
+      card.color = fresh.color;
+      if (!typedName) {
+        card.name = fresh.name;
+        nameInput.value = card.name;
+      }
+      showPreview();
+      showSwatches();
+    }
 
   } catch (err) {
     empty.textContent = 'Could not load the log right now.';
@@ -289,6 +329,8 @@ function showSwatches() {
 // opens the editor with a fresh visitor
 function openEditor() {
   card = createVisitor();
+  pickedColour = false;
+  typedName = false;
 
   nameInput.value = card.name;
   errorBox.hidden = true;
@@ -318,6 +360,8 @@ document.getElementById('shuffle').onclick = () => {
   card.insectName = fresh.insectName;
   card.name = fresh.name;
   card.color = fresh.color;
+  pickedColour = false;
+  typedName = false;
 
   nameInput.value = card.name;
 
@@ -328,6 +372,7 @@ document.getElementById('shuffle').onclick = () => {
 
 // lets visitors personalise their nickname
 nameInput.oninput = () => {
+  typedName = true;
   card.name = nameInput.value;
   showPreview();
 };
@@ -354,6 +399,7 @@ swatches.onclick = event => {
   card.insect = insect;
   card.insectName = random(details.names);
   card.color = color;
+  pickedColour = true; // their choice, so repeats are allowed
   showSwatches();
   showPreview();
 };
