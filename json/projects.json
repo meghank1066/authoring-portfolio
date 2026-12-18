@@ -95,7 +95,7 @@
       "title": "Dublin Bikes - Mobile App Redesign",
       "description": "A mobile cycling application designed to help Dublin commuters locate bike stations and plan routes.",
       "image": "images/velora/velora-cover-zoomed-out.png",
-      "imageClass": "contain-cover",
+      "imageClass": "contain-cover zoom-cover-xs",
       "href": "velora.html",
       "badge": "Mobile App",
       "metrics": [
