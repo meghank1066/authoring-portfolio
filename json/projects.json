@@ -71,8 +71,7 @@
       "slug": "nexspace-vr",
       "title": "NEXSPACE — A Virtual Reality Experience",
       "description": "An immersive virtual reality experience built for Meta Quest using Unity and C#.",
-      "image": "images/nexspace/nexspace-cover-v2.png",
-      "imageClass": "zoom-cover-sm",
+      "image": "images/nexspace/nexspace-cover-white.png",
       "href": "nexspace.html",
       "badge": "VR Project",
       "metrics": [
@@ -184,7 +183,7 @@
       "slug": "food-sustainability-nutrition-index",
       "title": "Food Sustainability & Nutrition Index",
       "description": "Combining nutrition, food emissions and food waste data into one score for 174 countries, after finding that my first version was really measuring population.",
-      "image": "images/food-index/food-index-cover.png",
+      "image": "images/food-index/food-index-cover-white.png",
       "href": "food-index.html",
       "badge": "Data Analysis",
       "metrics": [

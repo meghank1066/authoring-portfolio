@@ -416,6 +416,11 @@ section {
     align-items: start;
 }
 
+/* holds the space until the projects arrive, so the parts below don't start loading early */
+.projects-grid:not(:has(.project-item)) {
+    min-height: 3000px;
+}
+
 .projects-grid .project-item:nth-child(even) {
     margin-top: 30px;
 }

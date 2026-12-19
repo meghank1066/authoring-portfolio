@@ -15,7 +15,7 @@ async function loadProjects() {
 
     grid.innerHTML = ''; // Clear existing content
 
-    data.projects.forEach(project => {
+    data.projects.forEach((project, i) => {
       // Build metrics HTML dynamically from the array
       const metricsHTML = project.metrics ? project.metrics.map(m => `
         <div class="metric-item">
@@ -24,6 +24,10 @@ async function loadProjects() {
         </div>
       `).join('') : '';
       
+      // the first two covers are on screen, so get them first.
+      // the rest wait until someone scrolls towards them
+      const loading = i < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
+
       const card = document.createElement('a');
       card.href = project.href || '#';
       card.className = 'project-item';
@@ -31,7 +35,7 @@ async function loadProjects() {
       card.innerHTML = `
         <div class="item-image-wrapper">
           <div class="item-image-frame">
-            <img src="${project.image}" alt="${project.title}" class="${project.imageClass || ''}">
+            <img ${loading} src="${project.image}" alt="${project.title}" class="${project.imageClass || ''}">
           </div>
         </div>
 
@@ -50,12 +54,20 @@ async function loadProjects() {
       grid.appendChild(card);
     });
 
-    // the cards push everything below them down, so if someone came straight to
-    // a section (index.html#about), line it up again now they're in
+    // the page is still settling while the cards and log come in, so if someone came
+    // straight to a section (index.html#about), line it up again unless they've moved
     const visit = performance.getEntriesByType('navigation')[0];
     const section = document.getElementById(location.hash.slice(1));
     if (section && visit?.type === 'navigate') {
-      section.scrollIntoView({ behavior: 'instant' });
+      let moved = false;
+      ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(type =>
+        window.addEventListener(type, () => { moved = true; }, { once: true, passive: true }));
+
+      const lineUp = () => { if (!moved) section.scrollIntoView({ behavior: 'instant' }); };
+      const settle = new ResizeObserver(lineUp);
+      lineUp();
+      settle.observe(document.body);
+      setTimeout(() => settle.disconnect(), 4000);
     }
 
   } catch (error) {
@@ -63,4 +75,5 @@ async function loadProjects() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', loadProjects);
+// the grid is already on the page by now, so no need to wait for anything else
+loadProjects();
