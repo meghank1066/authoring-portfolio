@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meghan Rose — Food Sustainability &amp; Nutrition Index</title>
+  <link rel="stylesheet" href="css/sporex.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/build.css" />
+  <link rel="stylesheet" href="css/food-index.css" />
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-ladybug.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-ladybug-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+</head>
+
+<body>
+  <aside class="sidebar-nav">
+    <header class="brand">
+      <img class="logo logo-mark" src="images/logo-bee-flower.svg" alt="Meghan Keightley logo: a bee and a flower">
+      <a class="title" href="index.html">Meghan Keightley</a>
+      <p class="subtitle">MSc Interactive Digital Media &amp; Computer Science @ Trinity</p>
+      <p class="bio">I’m a designer at heart, a builder by nature and curious about what’s possible :) Open to
+        opportunities from September 2027.</p>
+    </header>
+    <nav class="nav1">
+      <p class="sidebar-label">Explore</p>
+      <ul class="nav-links">
+        <li><a href="index.html">Home <span class="arrow">→</span></a></li>
+        <li><a href="about.html">About<span class="arrow">→</span></a></li>
+        <li><a href="playground.html">Ladybug Sightings<span class="arrow">→</span></a></li>
+      </ul>
+    </nav>
+    <img class="sidebar-img" src="images/cat-window.PNG" alt="A cat sitting in a window">
+    <div class="sidebar-socials">
+      <a href="https://github.com/meghank1066" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/meghankeightley/" target="_blank">LinkedIn</a>
+      <a href="resume/MeghanKeightley-UXDesign.pdf" target="_blank">Resume</a>
+    </div>
+  </aside>
+  <!-- vertical version -->
+  <aside class="sidebar">
+    <div class="timeline-line"></div>
+    <div class="v-ladybug-marker" id="vLadybugMarker">
+    </div>
+    <nav class="timeline-nav">
+      <a href="#context" class="timeline-item active">
+        <span class="node"></span>
+        <span class="label">01. RESEARCH Q</span>
+      </a>
+      <a href="#data" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">02. THE DATA</span>
+      </a>
+      <a href="#check" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">03. THE CATCH</span>
+      </a>
+      <a href="#findings" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">04. FINDINGS</span>
+      </a>
+      <a href="#validation" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">05. VALIDATION</span>
+      </a>
+      <a href="#reflection" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">06. REFLECTION</span>
+      </a>
+    </nav>
+  </aside>
+  <main class="main-wrapper">
+    <div class="content-container">
+      <a href="index.html" class="back-link">&larr; BACK TO HOME</a>
+      <header class="compact-header-card">
+        <h1 class="project-title">Food Sustainability &amp; Nutrition Index — Comparing National Food Systems</h1>
+        <p class="project-tagline">
+          A composite index that scores 174 countries on nutrition, food emissions and food waste, and a lesson in
+          checking what a score is really measuring.
+        </p>
+      </header>
+      <div class="carddata-card">
+        <div class="card-grid">
+          <div class="card-group">
+            <span class="card-label">PROJECT TYPE</span>
+            <span class="card-value">Individual Data Analysis Project</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">TIMELINE</span>
+            <span class="card-value">May 2026, revised December 2026</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">DATASETS</span>
+            <span class="card-value">FAO Food Balance Sheets · Our World in Data</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">TOOLS</span>
+            <span class="card-value">Python · pandas · scikit-learn · matplotlib · Jupyter</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">METHODS</span>
+            <span class="card-value">Min-max scaling · PCA · K-means · Weighted index</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">CODE</span>
+            <span class="card-value">
+              <a href="https://github.com/meghank1066/Food-Sustainability-Nutrition-Composite-Index" target="_blank" rel="noopener">View the repository on GitHub</a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <article class="case-study-section" id="context">
+        <h2 class="section-number-title">Can food emissions, nutrition and food waste data measure how sustainable a country's food system is, and can countries be grouped by their sustainability patterns?</h2>
+        <p class="body-text">
+          Food systems shape public health, greenhouse gas emissions and how well we use resources, and no single
+          number captures all of that. A composite index combines several indicators into one score, so countries
+          can be compared on the whole picture instead of one part of it.
+        </p>
+        <p class="body-text">
+          I built the Food Sustainability and Nutrition Index (FSNI) for my Data Analysis and Visualisation module
+          at DkIT to find out whether one fair score was possible and whether countries would fall into
+          recognisable groups.
+        </p>
+        <div class="badge-group">
+          <span class="badge-2">DATA ANALYSIS</span>
+          <span class="badge-2">PYTHON &amp; PANDAS</span>
+          <span class="badge-2">INDIVIDUAL PROJECT</span>
+        </div>
+      </article>
+
+      <article class="case-study-section" id="data">
+        <h2 class="section-number-title">Bringing the Data Together</h2>
+        <p class="body-text">
+          No single dataset covers food sustainability, so I combined three public ones and chose indicators for
+          three dimensions: nutrition (calories available), environment (greenhouse gas emissions from food) and
+          food waste (household, retail and out of home).
+        </p>
+        <div class="stat-list">
+          <div class="stat-item">
+            <span class="stat-number">174</span>
+            <span class="stat-text">countries with complete data across all three sources.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">5</span>
+            <span class="stat-text">indicators, all measured per person: one for nutrition, one for emissions and three
+              for food waste.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">3</span>
+            <span class="stat-text">dimensions, each counting for exactly one third of the final score.</span>
+          </div>
+        </div>
+        <p class="body-text">How I used pandas and scikit-learn to build the index:</p>
+        <ul class="body-text">
+          <li><strong>Combine:</strong> <code>groupby()</code> to find each country's latest figures and
+            <code>join()</code> to bring the three sources together.</li>
+          <li><strong>Scale:</strong> <code>clip()</code> to cap extreme values, then every indicator scaled from 0 to
+            100. I reversed emissions and waste so that a higher score always means more sustainable.</li>
+          <li><strong>Weight:</strong> the three dimensions count equally because I had no strong evidence that one
+            matters more than another.</li>
+          <li><strong>Group:</strong> <code>PCA</code> and <code>KMeans</code> to see which countries have similar
+            profiles.</li>
+        </ul>
+      </article>
+
+      <article class="case-study-section" id="check">
+        <h2 class="section-number-title">What the First Version Got Wrong</h2>
+        <p class="body-text">
+          My first version put India top and grouped China, India, the United States, Indonesia and Brazil together.
+          Those five don't share a food system. What they share is size.
+        </p>
+        <p class="body-text">
+          I had labelled food supply and emissions as per capita, but they were national totals scaled down to smaller
+          numbers. The index was rewarding and punishing countries for being big, so I went back and rebuilt it.
+        </p>
+        <div class="image-food-index">
+          <img src="images/food-index/size-bias.webp"
+            alt="Two scatter plots of nutrition score against population. The original score rises with population, with a correlation of 0.99. The revised score shows no pattern, with a correlation of 0.04">
+        </div>
+        <div class="stat-list">
+          <div class="stat-item">
+            <span class="stat-number">0.99</span>
+            <span class="stat-text">correlation between nutrition score and population in the first version. It's 0.04
+              now.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1 → 64</span>
+            <span class="stat-text">India's rank before and after, once calories were counted per person.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">27 → 2</span>
+            <span class="stat-text">countries missing food waste data. Most were only spelled differently, like "Viet
+              Nam" and "Vietnam", so I matched on country codes.</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-study-section" id="findings">
+        <h2 class="section-number-title">Findings</h2>
+        <h3 class="body-text">1. European Countries Lead</h3>
+        <p class="body-text">
+          Hungary, Italy, Belgium, Croatia and Poland score highest, though less than a point separates them. Bolivia,
+          Papua New Guinea and Suriname score lowest, with high emissions per person and less food available.
+        </p>
+        <div class="image-food-index">
+          <img src="images/food-index/rankings.webp"
+            alt="Bar charts of the ten highest and ten lowest scores. Hungary is highest at 89 and Bolivia is lowest at 20">
+        </div>
+        <h3 class="body-text">2. More Food Doesn't Have to Mean More Emissions</h3>
+        <p class="body-text">
+          My first version found a strong link between food supply and emissions (r = 0.83). Measured per person, it
+          disappears (r = 0.01). The link was population all along.
+        </p>
+        <h3 class="body-text">3. Countries Fall Into Four Loose Groups</h3>
+        <p class="body-text">
+          Only one group does well on all three dimensions, and its 42 countries are mostly European. The largest group has low
+          emissions but less food available. The groups overlap, so they're tendencies and not separate types.
+        </p>
+        <div class="image-food-index">
+          <img src="images/food-index/groups.webp"
+            alt="Bar charts of average nutrition, emissions and waste scores for four groups: high supply with low waste, lower supply with low emissions, high retail waste and high emissions">
+        </div>
+      </article>
+
+      <article class="case-study-section" id="validation">
+        <h2 class="section-number-title">Can the Index Be Trusted?</h2>
+        <p class="body-text">
+          I compared it with the Global Food Security Index, an established measure from Economist Impact. Countries
+          with better food security tend to score higher on mine too, but most of that comes from nutrition.
+          Emissions and waste add something food security doesn't measure.
+        </p>
+        <div class="image-food-index">
+          <img src="images/food-index/fsni-vs-gfsi.webp"
+            alt="Scatter plot of FSNI score against Global Food Security Index score for 104 countries, with a moderate upward trend and a correlation of 0.50">
+        </div>
+        <div class="stat-list">
+          <div class="stat-item">
+            <span class="stat-number">0.50</span>
+            <span class="stat-text">correlation with the Global Food Security Index across 104 countries.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">7 of 10</span>
+            <span class="stat-text">of the top countries, at least, stay in the top ten whichever dimension is given
+              extra weight.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">16</span>
+            <span class="stat-text">places China moves when nutrition counts for half the score. In the first version
+              it jumped 131.</span>
+          </div>
+        </div>
+        <h3 class="body-text">What It Still Can't Tell You</h3>
+        <ul class="body-text">
+          <li><strong>Diet quality:</strong> the nutrition score rewards how much food is available, not how healthy it
+            is.</li>
+          <li><strong>Who eats the food:</strong> emissions are counted where food is produced, so big exporters like
+            Ireland and New Zealand score lower.</li>
+          <li><strong>Exact positions:</strong> many food waste figures are estimates, with 43 countries sharing the
+            same retail figure, so broad patterns are safer to read than ranks.</li>
+        </ul>
+      </article>
+
+      <article class="case-study-section" id="reflection">
+        <h2 class="section-number-title">Reflection</h2>
+        <p class="body-text">
+          So can these indicators measure how sustainable a food system is? Partly. Putting nutrition, emissions and
+          waste side by side shows trade-offs that any one of them would hide, but one score can't capture a whole
+          food system, and countries only group loosely.
+        </p>
+        <p class="body-text">
+          The biggest lesson was to be suspicious of a result that looks finished. My first version had clean charts
+          and a tidy ranking, and it was measuring the wrong thing. Checking what a score actually tracks is now one of
+          the first things I'd do, not the last.
+        </p>
+      </article>
+
+      <footer class="footer">
+        <div class="footer-top">
+          <div class="footer-nav-left">
+            <span>YOUR DESTINATION &darr;</span>
+            <a href="about.html">about me</a>
+            <a href="playground.html">ladybug sightings</a>
+          </div>
+          <div class="footer-nav-right">
+            <a href="#top">&uarr; BACK TO TOP</a>
+          </div>
+        </div>
+        <div class="footer-center">
+          <img class="footer-img" src="images/garden.PNG" alt="The garden">
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Meghan Rose K. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  </main>
+  <script src="ladybug-enter.js"></script>
+</body>
+
+</html>
