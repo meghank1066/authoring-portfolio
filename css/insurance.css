@@ -1,0 +1,27 @@
+/* insurance cost analysis page: one chart per row so the axis labels stay readable */
+
+.image-insurance {
+    width: 100%;
+    margin: 20px auto 28px;
+}
+
+.image-insurance img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: #ffffff;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+/* the predicted vs actual chart is nearly square, so cap its height and centre it in the white card */
+.image-insurance.is-square img {
+    max-height: 540px;
+    object-fit: contain;
+}
+
+/* pandas function names */
+.case-study-section code {
+    font-family: "Space Mono", monospace;
+    font-size: 0.88em;
+}

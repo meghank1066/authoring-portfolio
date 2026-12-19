@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meghan Rose — Insurance Cost Analysis</title>
+  <link rel="stylesheet" href="css/sporex.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/build.css" />
+  <link rel="stylesheet" href="css/insurance.css" />
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-ladybug.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-ladybug-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+</head>
+
+<body>
+  <aside class="sidebar-nav">
+    <header class="brand">
+      <img class="logo logo-mark" src="images/logo-bee-flower.svg" alt="Meghan Keightley logo: a bee and a flower">
+      <a class="title" href="index.html">Meghan Keightley</a>
+      <p class="subtitle">MSc Interactive Digital Media &amp; Computer Science @ Trinity</p>
+      <p class="bio">I’m a designer at heart, a builder by nature and curious about what’s possible :) Open to
+        opportunities from September 2027.</p>
+    </header>
+    <nav class="nav1">
+      <p class="sidebar-label">Explore</p>
+      <ul class="nav-links">
+        <li><a href="index.html">Home <span class="arrow">→</span></a></li>
+        <li><a href="about.html">About<span class="arrow">→</span></a></li>
+        <li><a href="playground.html">Ladybug Sightings<span class="arrow">→</span></a></li>
+      </ul>
+    </nav>
+    <img class="sidebar-img" src="images/cat-window.PNG" alt="A cat sitting in a window">
+    <div class="sidebar-socials">
+      <a href="https://github.com/meghank1066" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/meghankeightley/" target="_blank">LinkedIn</a>
+      <a href="resume/MeghanKeightley-UXDesign.pdf" target="_blank">Resume</a>
+    </div>
+  </aside>
+  <!-- vertical version -->
+  <aside class="sidebar">
+    <div class="timeline-line"></div>
+    <div class="v-ladybug-marker" id="vLadybugMarker">
+    </div>
+    <nav class="timeline-nav">
+      <a href="#context" class="timeline-item active">
+        <span class="node"></span>
+        <span class="label">01. RESEARCH Q</span>
+      </a>
+      <a href="#data" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">02. THE DATA</span>
+      </a>
+      <a href="#findings" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">03. FINDINGS</span>
+      </a>
+      <a href="#model" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">04. MODEL</span>
+      </a>
+      <a href="#charts" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">05. CHART DESIGN</span>
+      </a>
+      <a href="#reflection" class="timeline-item">
+        <span class="node"></span>
+        <span class="label">06. REFLECTION</span>
+      </a>
+    </nav>
+  </aside>
+  <main class="main-wrapper">
+    <div class="content-container">
+      <a href="index.html" class="back-link">&larr; BACK TO HOME</a>
+      <header class="compact-header-card">
+        <h1 class="project-title">Insurance Cost Analysis — What Drives Medical Charges</h1>
+        <p class="project-tagline">
+          What actually drives someone's medical insurance costs, and can we predict them accurately enough to be
+          useful? An end-to-end analysis in Python and pandas, from messy data to an explainable model and charts
+          that a non-technical reader can act on.
+        </p>
+      </header>
+      <div class="carddata-card">
+        <div class="card-grid">
+          <div class="card-group">
+            <span class="card-label">PROJECT TYPE</span>
+            <span class="card-value">Individual Data Analysis Project </span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">ROLE</span>
+            <span class="card-value">Data Analysis, Modelling &amp; Data Visualisation</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">DATASET</span>
+            <span class="card-value">1,338 US policyholders · Kaggle Medical Cost Personal Dataset</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">TOOLS</span>
+            <span class="card-value">Python · pandas · scikit-learn · matplotlib · Jupyter</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">METHODS</span>
+            <span class="card-value">Data cleaning · EDA · Linear regression · Cross-validation</span>
+          </div>
+          <div class="card-group">
+            <span class="card-label">CODE</span>
+            <span class="card-value">
+              <a href="https://github.com/meghank1066/insurance-cost-analysis" target="_blank" rel="noopener">github.com/meghank1066/insurance-cost-analysis</a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <article class="case-study-section" id="context">
+        <h2 class="section-number-title">Which personal characteristics best explain differences in annual medical insurance charges, how do they interact and can an explainable model predict those charges as accurately as a black-box one?</h2>
+        <p class="body-text">
+          <strong>Which personal characteristics best explain differences in annual medical insurance charges, how do
+          they interact and can an explainable model predict those charges as accurately as a black-box one?</strong>
+        </p>
+        <p class="body-text">
+          Insurers set premiums from a handful of facts about each customer: age, sex, BMI, number of children,
+          whether they smoke and where they live. I wanted to find out which of these matter most, whether they
+          compound each other and whether a simple model could be accurate enough to support pricing decisions.
+        </p>
+        <p class="body-text">
+          The goal was not just a model but an answer a non-technical stakeholder could act on which is what actually matters, by
+          how much and how confident can we be?
+        </p>
+        <div class="badge-group">
+          <span class="badge-2">DATA VISUALISATION</span>
+          <span class="badge-2">PYTHON &amp; PANDAS</span>
+          <span class="badge-2">INDIVIDUAL PROJECT</span>
+        </div>
+      </article>
+
+      <article class="case-study-section" id="data">
+        <h2 class="section-number-title">Cleaning the Data in pandas</h2>
+        <p class="body-text">
+          I loaded the raw CSV into a pandas DataFrame and checked it before trusting it. There were no missing
+          values but there were three problems that a quick look at the first few rows would never have shown.
+        </p>
+        <div class="stat-list">
+          <div class="stat-item">
+            <span class="stat-number">1,338</span>
+            <span class="stat-text">policyholders in the raw dataset, each with six attributes and their annual
+              medical charges in US dollars.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">3 issues</span>
+            <span class="stat-text">fixed: two typos in the sex column ("man" and "femalee") that would have created
+              fake categories and one exact duplicate row, leaving 1,337 clean records.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">$13.3k</span>
+            <span class="stat-text">mean charge against a median of $9.4k. The gap shows a small group of very
+              expensive customers pulling the average up.</span>
+          </div>
+        </div>
+        <p class="body-text">How I used pandas at each step:</p>
+        <ul class="body-text">
+          <li><strong>Check:</strong> <code>isna()</code> and <code>duplicated()</code> to look for gaps and repeats,
+            then <code>value_counts()</code> on each text column, which is how the typos showed up.</li>
+          <li><strong>Clean:</strong> <code>replace()</code> and <code>drop_duplicates()</code> to fix them, with
+            assertions afterwards so the notebook stops if an unexpected category ever comes back.</li>
+          <li><strong>Explore:</strong> <code>groupby()</code> to compare average charges for each group and
+            <code>pivot_table()</code> to cross smoking with BMI, which revealed the main finding.</li>
+          <li><strong>Prepare:</strong> <code>get_dummies()</code> to turn text columns into numbers that scikit-learn
+            can model.</li>
+        </ul>
+      </article>
+
+      <article class="case-study-section" id="findings">
+        <h2 class="section-number-title">Findings</h2>
+        <h3 class="body-text">1. Smoking Is the Biggest Cost Driver</h3>
+        <p class="body-text">
+          Smokers make up only about 20% of policyholders but account for almost all of the highest charges. No
+          other single factor comes close.
+        </p>
+        <div class="image-insurance">
+          <img src="images/insurance/smokers-vs-non-smokers.webp"
+            alt="Chart of annual charges for each policyholder: smokers average $32.1k and non-smokers average $8.4k">
+        </div>
+        <div class="stat-list">
+          <div class="stat-item">
+            <span class="stat-number">3.8×</span>
+            <span class="stat-text">smokers' average charges compared with those of non-smokers.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">$32,050</span>
+            <span class="stat-text">average annual charges for smokers (274 people).</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">$8,441</span>
+            <span class="stat-text">average annual charges for non-smokers (1,063 people).</span>
+          </div>
+        </div>
+        <h3 class="body-text">2. Smoking and Obesity Compound</h3>
+        <p class="body-text">
+          Obesity (a BMI of 30 or over) significantly increases charges, but only for smokers. This is the key
+          insight of the project: the two factors interact, so a model that treats them separately misses the real
+          pattern.
+        </p>
+        <div class="image-insurance">
+          <img src="images/insurance/smoking-x-obesity.webp"
+            alt="Bar chart of average annual charges by BMI: $8.0k and $8.9k for non-smokers, $21.4k and $41.6k for smokers">
+        </div>
+        <div class="stat-list">
+          <div class="stat-item">
+            <span class="stat-number">+11%</span>
+            <span class="stat-text">for non-smokers. Obesity barely moves their charges, from $7,977 to
+              $8,856.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1.9×</span>
+            <span class="stat-text">for smokers. Obesity nearly doubles their charges, from $21,363 to
+              $41,558.</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-study-section" id="model">
+        <h2 class="section-number-title">An Explainable Model</h2>
+        <p class="body-text">
+          My approach was to start simple, add evidence and test on data the model had never seen. I held back 25%
+          of the data as an untouched test set, then compared models using 5-fold cross-validation on the rest:
+        </p>
+        <ul class="body-text">
+          <li><strong>Model A:</strong> age and BMI only, which was my original coursework model.</li>
+          <li><strong>Model B:</strong> all six attributes, including smoking.</li>
+          <li><strong>Model C:</strong> Model B plus a smoker × obesity interaction and an age² term.</li>
+          <li><strong>Random forest:</strong> a "black box" benchmark to compare against.</li>
+        </ul>
+        <p class="body-text">
+          Model C matched the random forest in cross-validation (R² of 0.85 against 0.84) while staying fully
+          explainable. Every number in it can be read and justified, which matters when decisions affect customers.
+        </p>
+        <h3 class="body-text">Results on Unseen Data</h3>
+        <div class="image-insurance is-square">
+          <img src="images/insurance/predicted-vs-actual.webp"
+            alt="Scatter plot of predicted against actual charges for Model C on the test set, with most points close to the perfect prediction line">
+        </div>
+        <table class="contrast-table">
+          <caption>Test set results, 335 people</caption>
+          <thead>
+            <tr>
+              <th scope="col">MODEL</th>
+              <th scope="col">R²</th>
+              <th scope="col">AVERAGE ERROR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A: age and BMI</td>
+              <td>0.157</td>
+              <td>$9,227</td>
+            </tr>
+            <tr>
+              <td>B: all six attributes</td>
+              <td>0.796</td>
+              <td>$4,069</td>
+            </tr>
+            <tr>
+              <td><strong>C: B plus smoker × obesity and age²</strong></td>
+              <td><strong>0.890</strong></td>
+              <td><strong>$2,478</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="body-text">
+          The final model explains 89% of the variation in charges, up from 16%. It attributes $13,369 a year to
+          smoking alone and a further $19,446 to being an obese smoker.
+        </p>
+        <h3 class="body-text">What It Means</h3>
+        <ul class="body-text">
+          <li><strong>Weight smoking most:</strong> it should carry the most weight in pricing and risk assessment
+            because its effect is far larger than any other single factor.</li>
+          <li><strong>Assess smoking and BMI together:</strong> smoking-cessation support for obese smokers would
+            target the highest-cost group.</li>
+          <li><strong>Keep the model simple:</strong> a transparent model is enough here, with no need for a black
+            box that would be harder to explain to customers or regulators.</li>
+        </ul>
+      </article>
+
+      <article class="case-study-section" id="charts">
+        <h2 class="section-number-title">Designing the Charts</h2>
+        <p class="body-text">
+          The answer had to make sense to someone who has never heard of R², so the charts do most of the
+          explaining.
+        </p>
+        <ul class="body-text">
+          <li><strong>Titles that say the finding:</strong> "Obesity significantly increases charges for smokers
+            only" tells you more than "Charges by BMI" would.</li>
+          <li><strong>Labels on the data:</strong> averages are printed on the bars and markers, so nobody has to
+            trace a line back to the axis.</li>
+          <li><strong>One hue, two strengths:</strong> the darker purple always marks the higher-cost group, whether
+            that's smokers or a BMI of 30 and over.</li>
+          <li><strong>Numbers outside the picture:</strong> the key figures are repeated as text, in a table and in
+            the alt text, so the findings don't depend on seeing a chart.</li>
+        </ul>
+      </article>
+
+      <article class="case-study-section" id="reflection">
+        <h2 class="section-number-title">Limitations &amp; Reflection</h2>
+        <p class="body-text">
+          This is a small, public US dataset of billed charges, without medical history or existing conditions, which
+          explains the group of non-smokers the model under-predicts. The model shows associations, not causes.
+        </p>
+        <p class="body-text">
+          Revisiting my own coursework taught me the most. The first iteration of my model used the wrong variables and explained
+          only about 16% of the variation in charges. I also found a smoker column that had come out completely empty
+          and a scaler that had seen the test data before the model was tested. Questioning that result, checking the
+          data properly and testing on unseen data turned it into something genuinely useful.
+        </p>
+      </article>
+
+      <footer class="footer">
+        <div class="footer-top">
+          <div class="footer-nav-left">
+            <span>YOUR DESTINATION &darr;</span>
+            <a href="about.html">about me</a>
+            <a href="playground.html">ladybug sightings</a>
+          </div>
+          <div class="footer-nav-right">
+            <a href="#top">&uarr; BACK TO TOP</a>
+          </div>
+        </div>
+        <div class="footer-center">
+          <img class="footer-img" src="images/garden.PNG" alt="The garden">
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Meghan Rose K. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  </main>
+  <script src="ladybug-enter.js"></script>
+</body>
+
+</html>

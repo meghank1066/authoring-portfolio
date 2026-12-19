@@ -157,6 +157,28 @@
           "label": "Accessibility Focus"
         }
       ]
+    },
+    {
+      "slug": "insurance-cost-analysis",
+      "title": "Insurance Cost Analysis",
+      "description": "Cleaning 1,337 policyholder records in pandas, then designing the charts and explainable model that show what drives medical insurance charges.",
+      "image": "images/insurance/insurance-cover.png",
+      "href": "insurance.html",
+      "badge": "Data Visualisation",
+      "metrics": [
+        {
+          "value": "3.8×",
+          "label": "Smoker Cost Gap"
+        },
+        {
+          "value": "1.9×",
+          "label": "Obesity Effect (Smokers)"
+        },
+        {
+          "value": "R² 0.89",
+          "label": "Model Accuracy"
+        }
+      ]
     }
   ]
 }
