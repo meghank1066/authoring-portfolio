@@ -441,9 +441,17 @@ section {
     overflow: hidden;
 }
 
-.item-image-wrapper img {
+/* inner frame: keeps every cover (zoomed or not) clipped to the same box */
+.item-image-frame {
     height: 100%;
     width: 95%;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.item-image-wrapper img {
+    height: 100%;
+    width: 100%;
     object-fit: cover;
     display: block;
     border-radius: 10px;
@@ -1162,12 +1170,12 @@ body.recruiter-mode .projects-grid {
 
 /* slight zoom for covers that are a touch too far away (e.g. Velora) */
 .item-image-wrapper img.zoom-cover-xs {
-    transform: scale(1.08);
+    transform: scale(1.15);
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-item:hover .item-image-wrapper img.zoom-cover-xs {
-    transform: scale(1.1);
+    transform: scale(1.17);
 }
 
 /* show the whole cover (no crop) for square-ish mockups like Velora */
