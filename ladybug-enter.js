@@ -4,34 +4,43 @@ window.addEventListener('scroll', () => {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-    // calculates scroll percentage (0 to 1)
-    const scrollPercent = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+    // the parts of the long homepage, in order: home, about, ladybug sightings
+    const parts = [...document.querySelectorAll('.h-crawl-stop')]
+      .map((stop) => document.getElementById(stop.dataset.target))
+      .filter(Boolean);
+
+    // where each part starts (200px early, so it lights up just before it reaches the top)
+    const starts = parts.map((part) => Math.min(Math.max(part.offsetTop - 200, 0), docHeight));
+
+    // works out which part is on screen
+    let current = 0;
+    starts.forEach((start, i) => {
+      if (scrollTop >= start) current = i;
+    });
+    const currentSectionId = parts.length ? parts[current].id : '';
 
     const marker = document.getElementById('ladybugMarker');
     const line = document.querySelector('.h-crawl-line');
 
-    // moves the ladybug marker smoothly along the line
+    // moves the ladybug along the line so it reaches each dot as that part starts
     if (marker && line) {
-      const lineWidth = line.clientWidth;
-      const markerWidth = marker.clientWidth;
-      const maxTravel = Math.max(0, lineWidth - markerWidth);
+      const maxTravel = Math.max(0, line.clientWidth - marker.clientWidth);
+      let progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
 
-      marker.style.transform = `translateY(-50%) translateX(${scrollPercent * maxTravel}px)`;
+      if (parts.length > 1) {
+        // where a part sits once you've jumped to it (just under the 40px trail)
+        const tops = parts.map((part) => Math.min(Math.max(part.offsetTop - 40, 0), docHeight));
+        const last = tops.length - 1;
+        const from = Math.max(tops.findLastIndex((top) => scrollTop >= top), 0);
+        const gap = from < last ? tops[from + 1] - tops[from] : 0;
+        progress = (from + (gap > 0 ? (scrollTop - tops[from]) / gap : 0)) / last;
+      }
+
+      marker.style.transform = `translateY(-50%) translateX(${progress * maxTravel}px)`;
     }
 
-    // determines the current active section on screen
-    const sections = document.querySelectorAll('main section');
     const stops = document.querySelectorAll('.h-crawl-stop');
     const navLinks = document.querySelectorAll('.nav-links a');
-
-    let currentSectionId = '';
-
-    sections.forEach((section) => {
-      const sectionTop = section.offsetTop - 200; // offset threshold
-      if (scrollTop >= sectionTop) {
-        currentSectionId = section.getAttribute('id');
-      }
-    });
 
     // updates the active state on crawl track dots
     stops.forEach((stop) => {
@@ -43,19 +52,6 @@ window.addEventListener('scroll', () => {
       const linkTarget = link.getAttribute('href').replace('#', '');
       link.classList.toggle('is-active', linkTarget === currentSectionId);
     });
-  });
-});
-
-document.querySelectorAll('.h-crawl-stop').forEach((stop) => {
-  stop.addEventListener('click', () => {
-    const targetId = stop.getAttribute('data-target');
-    const targetSection = document.getElementById(targetId);
-    
-    if (targetSection) {
-      targetSection.scrollIntoView({
-        behavior: 'smooth'
-      });
-    }
   });
 });
 
@@ -167,12 +163,14 @@ function setRecruiterMode(on) {
 // clicking recruiter mode turns it on, then moves focus to exit for keyboard users
 enterBtn?.addEventListener("click", () => {
   setRecruiterMode(true);
+  window.scrollTo({ top: 0, behavior: 'instant' }); // the cv is at the top of the long page
   exitBtn.focus();
 });
 
 // clicking exit turns it off then moves focus back to the recruiter button
 exitBtn?.addEventListener("click", () => {
   setRecruiterMode(false);
+  window.scrollTo({ top: 0, behavior: 'instant' });
   enterBtn.focus();
 });
 

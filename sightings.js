@@ -575,8 +575,16 @@ function leaveGate() {
   gateActive = false;
   try { sessionStorage.setItem('meadowEntered', '1'); } catch {}
   document.documentElement.classList.remove('gate-open');
+
+  // the log is on this page too, so put the editor back to normal for "sign the log"
+  const back = document.getElementById('back');
+  back.hidden = false;
+  back.textContent = '← Back';
+  editor.querySelector('.editor-sub').textContent = 'Every visitor belongs in the meadow.';
+  document.getElementById('save').textContent = 'Save to the meadow →';
 }
 
-if (document.body.hasAttribute('data-gate') && !hasEntered()) {
+// links straight to a section (index.html#about) skip the gate, like the old pages did
+if (document.body.hasAttribute('data-gate') && !hasEntered() && !location.hash) {
   openGate();
 }

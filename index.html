@@ -7,13 +7,14 @@
   <title>Meghan Rose</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/sightings.css"/> 
+  <link rel="stylesheet" href="css/about.css" />
   <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-ladybug.png">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-ladybug-32.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <!-- added mono font -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 </head>
 
 <body data-gate>
@@ -31,9 +32,9 @@
     <nav class="nav1">
       <p class="sidebar-label">Explore</p>
       <ul class="nav-links">
-        <li><a href="index.html" class="is-active">Home<span class="arrow">→</span></a></li>
-        <li><a href="about.html">About<span class="arrow">→</span></a></li>
-        <li><a href="playground.html">Ladybug Sightings<span class="arrow">→</span></a></li>
+        <li><a href="#home" class="is-active">Home<span class="arrow">→</span></a></li>
+        <li><a href="#about">About<span class="arrow">→</span></a></li>
+        <li><a href="#sightings">Ladybug Sightings<span class="arrow">→</span></a></li>
       </ul>
     </nav>
  <img class="sidebar-img" src="images/cat-window.PNG" alt="A cat sitting in a window">
@@ -48,16 +49,16 @@
     </div>
   </aside>
 
-  <main class="main-content">
+  <main class="main-content" id="home">
     <div class="horizontal-crawl-container">
       <div class="h-crawl-line"></div>
       <div class="h-ladybug-marker" id="ladybugMarker">
         <img src="images/ladybug.png" alt="Crawling Ladybug">
       </div>
       <div class="h-crawl-stops">
-        <div class="h-crawl-stop active" data-target="crawl-bug"></div>
-        <a class="h-crawl-stop" data-target="about-me"></a>
-        <div class="h-crawl-stop" data-target="the-bug-log"></div>
+        <a class="h-crawl-stop active" href="#home" data-target="home" aria-label="Home"></a>
+        <a class="h-crawl-stop" href="#about" data-target="about" aria-label="About"></a>
+        <a class="h-crawl-stop" href="#sightings" data-target="sightings" aria-label="Ladybug Sightings"></a>
       </div>
     </div>
     <!-- <div class="hero-img-container">
@@ -253,37 +254,113 @@
           </div>
           <span class="cv-date">February 2027 – May 2027</span>
         </li>
-         <li class="cv-row">
-          <div>13
-            <p class="cv-title">Primark </p>
-            <p class="cv-sub">Retail · Part-time</p>
-          </div>
-          <span class="cv-date">March 2023 – January 2025</span>
-        </li>
-         <li class="cv-row">
-          <div>
-            <p class="cv-title">Aviva Stadium </p>
-            <p class="cv-sub">Crowd Control Operations · Part-time</p>
-          </div>
-          <span class="cv-date">August 2025 – Present</span>
-        </li>
         <li class="cv-row">
           <div>
             <p class="cv-title">Dunnes Stores</p>
             <p class="cv-sub">Retail · Part-time</p>
           </div>
           <span class="cv-date">November 2026 – Present</span>
+        </li> <li class="cv-row">
+          <div>
+            <p class="cv-title">Aviva Stadium </p>
+            <p class="cv-sub">Crowd Control Operations · Part-time</p>
+          </div>
+          <span class="cv-date">August 2025 – October 2026</span>
         </li>
+         <li class="cv-row">
+          <div>
+            <p class="cv-title">Primark </p>
+            <p class="cv-sub">Retail · Part-time</p>
+          </div>
+          <span class="cv-date">March 2023 – January 2025</span>
+        </li>
+        
       </ul>
     </div>
-    <!-- recruiter mode end
-     footer start -->
+    <!-- recruiter mode end -->
+
+    <!-- about: scroll down from the projects to get here -->
+    <section class="about" id="about">
+      <div class="about-copy">
+        <span class="handwritten-eyebrow">it's nice to meet you!</span>
+        <h1 class="handwritten-title">I'm Meghan</h1>
+
+        <p class="about-paragraph">
+          I'm a student at Trinity studying Interactive Digital Media &amp; Computer Science.
+          Across every chapter, one thing stayed the same: <mark class="pink-highlight">
+            I was always building or creating something.</mark> Through my current masters, I'm looking to strengthen my
+          understanding of system design and UX/UI, explore how complex systems work beneath the surface as well as
+          build a stronger foundation in design.
+        </p>
+
+        <p class="about-paragraph">
+          I've always been curious about how things are made and why they work the way they do. That curiosity has led
+          me to design and technology, where I get to bring ideas to life through visuals, interactions and code. I
+          enjoy making things that are not only functional, but thoughtful and a little unexpected.
+        </p>
+      </div>
+
+      <div class="scrapbook-collage">
+        <div class="birth-year">2004</div>
+
+        <div class="photo-card-wrapper">
+          <div class="arrow-annotation">
+            <span class="annotation-text">Meghan</span>
+            <svg class="hand-arrow" viewBox="0 0 50 50" width="35" height="35">
+              <path d="M 10 10 Q 25 15 35 35 M 35 35 L 25 32 M 35 35 L 32 22" fill="none" stroke="#222" stroke-width="2"
+                stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <figure class="polaroid-photo clickable">
+            <div class="paperclip"></div>
+            <img src="images/about/meghan.jpeg" alt="Meghan Keightley" />
+          </figure>
+        </div>
+
+        <div class="doily-card">
+          <div class="doily-inner">
+            <p class="doily-text">
+              When I'm not building websites, ill be thrifting for vintage clothes,
+              cycling, weightlifting or trying new food.
+            </p>
+          </div>
+        </div>
+
+        <div class="stamps-group">
+          <img src="images/about/stamp1.png" alt="Irish Stamp" class="css-stamp stamp-blue clickable" />
+          <img src="images/about/stamp2.png" alt="Fairy" class="css-stamp stamp-vintage clickable" />
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ladybug sightings: the visitor log, after about -->
+    <section class="playground" id="sightings">
+      <h1 class="bug-log-h1">The Bug Log</h1>
+      <p class="log-count" id="logCount">&nbsp;</p>
+      <div class="log-actions">
+        <button class="btn-dark" id="openEditor" type="button">Sign the log</button>
+        <button class="btn-ghost" id="deleteMine" type="button">Delete my card</button>
+      </div>
+
+      <div class="gallery" id="gallery"></div>
+      <p class="gallery-empty" id="galleryMsg" hidden></p>
+      <button class="btn-ghost load more" id="loadMore" type="button" hidden>Load more
+      </button>
+    </section>
+    <div id="image-lightbox" class="lightbox">
+      <span class="lightbox-close">&times;</span>
+      <img class="lightbox-content" id="lightbox-img" src="images/about/meghan.jpeg" alt="Enlarged view">
+    </div>
+
+    <!-- footer start -->
     <footer class="footer">
       <div class="footer-top">
         <div class="footer-nav-left">
           <span>YOUR DESTINATION &darr;</span>
-          <a href="about.html">about me</a>
-          <a href="playground.html">ladybug sightings</a>
+          <a href="#about">about me</a>
+          <a href="#sightings">ladybug sightings</a>
         </div>
         <div class="footer-nav-right">
           <a href="#top">&uarr; BACK TO TOP</a>

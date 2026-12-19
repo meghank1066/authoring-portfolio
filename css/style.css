@@ -363,6 +363,18 @@ body {
     border-radius: 12px;
 }
 
+/* one long homepage: home, about, then ladybug sightings */
+
+#about,
+#sightings {
+    scroll-margin-top: 40px; /* keeps the ladybug trail from covering the top of each part */
+}
+
+#about {
+    min-height: calc(100vh - 40px);
+    margin-top: 5rem;
+}
+
 /* main section index page */
 
 .main-content {
@@ -1280,6 +1292,16 @@ body.recruiter-mode .projects-grid {
 }
 
 @media (max-width: 800px) {
+    #about {
+        min-height: 0;
+        margin-top: 2rem;
+    }
+
+    #about,
+    #sightings {
+        scroll-margin-top: 0;
+    }
+
     .footer {
         padding: 1.5rem 1rem;
     }

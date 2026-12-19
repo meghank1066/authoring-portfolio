@@ -50,6 +50,14 @@ async function loadProjects() {
       grid.appendChild(card);
     });
 
+    // the cards push everything below them down, so if someone came straight to
+    // a section (index.html#about), line it up again now they're in
+    const visit = performance.getEntriesByType('navigation')[0];
+    const section = document.getElementById(location.hash.slice(1));
+    if (section && visit?.type === 'navigate') {
+      section.scrollIntoView({ behavior: 'instant' });
+    }
+
   } catch (error) {
     console.error('Error loading projects:', error);
   }
