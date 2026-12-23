@@ -1085,13 +1085,13 @@ body.recruiter-mode .projects-grid {
 
 .cv-label {
     font-family: "Space Mono", monospace;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 400;
     letter-spacing: 0.25em;
     text-transform: uppercase;
     color: var(--date);
-    margin-top: 56px;
-    padding-bottom: 12px;
+    margin-top: 32px;
+    padding-bottom: 8px;
     border-bottom: 1px solid rgba(43, 42, 30, 0.15);
 }
 
@@ -1105,24 +1105,24 @@ body.recruiter-mode .projects-grid {
     justify-content: space-between;
     align-items: baseline;
     gap: 16px;
-    padding: 18px 0;
+    padding: 11px 0;
     border-bottom: 1px solid rgba(43, 42, 30, 0.1);
 }
 
 .cv-title {
-    font-size: 20px;
+    font-size: 22px; /* same size as .cv-work-title */
 }
 
 .cv-sub {
     font-family: "Space Mono", monospace;
-    font-size: 13px;
-    margin-top: 4px;
+    font-size: 12px;
+    margin-top: 2px;
     opacity: 0.8;
 }
 
 .cv-date {
     font-family: "Space Mono", monospace;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--date);
     white-space: nowrap;
 }
@@ -1140,21 +1140,21 @@ body.recruiter-mode .projects-grid {
 }
 
 .cv-work-title {
-    font-size: 28px;
+    font-size: 22px;
 }
 
 .cv-tags {
     font-family: "Space Mono", monospace;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--date);
-    margin-top: 4px;
+    margin-top: 2px;
 }
 
 .cv-arrow {
     font-family: "Space Mono", monospace;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.1em;
     color: var(--accent);
     white-space: nowrap;
