@@ -292,66 +292,135 @@
   cursor: pointer;
 }
 
+/* phones and tablets: one column, nothing overlapping the words
+   order: hello, name, photo, story, note */
 @media (max-width: 850px) {
   .about {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "hello" "name" "photo" "story" "more" "note";
+    gap: 0;
+    max-width: 560px;
   }
+
+  /* lets the pieces inside these two boxes share the one column */
+  .about-copy,
   .scrapbook-collage {
-    min-height: 480px;
-    margin-top: 2rem;
+    display: contents;
   }
 
-   .stamp-blue {
-    width: 55px;
-    height: auto;
-    top: 0;
-    right: 5px;
+  .handwritten-eyebrow {
+    grid-area: hello;
+    font-size: 1.9rem;
+    line-height: 1.1;
+    margin-bottom: 0;
   }
 
-  .stamp-vintage {
-    width: 45px;
-    height: auto;
-    top: 15px;
-    right: 42px;
-  }
-
-  .stamps-group {
-    width: 90px;
-    height: 90px;
-    top: 205px;
-    right: 0;
-  }
-
-  .scrapbook-collage {
-    min-height: 480px;
-    margin-top: 2rem;
-  }
-}
-
-@media (max-width: 520px) {
-  .about {
-    padding: 1.5rem 1rem;
-    gap: 1rem;
-  }
-
-  .scrapbook-collage {
-    width: 100%;
-    min-height: 420px;
-  }
-
-  .arrow-annotation {
-    display: none;
+  .handwritten-title {
+    grid-area: name;
+    font-size: clamp(3.2rem, 16vw, 4.2rem);
+    margin-bottom: 2.25rem;
   }
 
   .photo-card-wrapper {
-    right: 0;
+    grid-area: photo;
+    position: relative;
+    inset: auto;
+    justify-self: center;
+    width: min(100%, 340px);
+    margin-bottom: 2.75rem;
   }
 
   .polaroid-photo {
-    width: min(270px, 75vw);
+    width: 100%;
+    transform: rotate(-1.5deg);
   }
 
+  .polaroid-photo img {
+    height: auto;
+    aspect-ratio: 5 / 4;
+  }
+
+  .arrow-annotation,
+  .birth-year {
+    display: none;
+  }
+
+  /* stamps sit on the bottom corner of the photo */
+  .stamps-group {
+    grid-area: photo;
+    position: relative;
+    inset: auto;
+    justify-self: center;
+    align-self: end;
+    width: min(100%, 340px);
+    height: 78px;
+    margin-bottom: 1.75rem;
+    pointer-events: none;
+  }
+
+  .css-stamp {
+    pointer-events: auto;
+  }
+
+  .stamp-blue {
+    width: 64px;
+    height: auto;
+    top: 0;
+    right: -4px;
+  }
+
+  .stamp-vintage {
+    width: 54px;
+    height: auto;
+    top: 12px;
+    right: 46px;
+  }
+
+  .about-paragraph {
+    grid-area: story;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-paragraph + .about-paragraph {
+    grid-area: more;
+  }
+
+  /* the note grows with its text, and the text starts below the wax seal */
   .doily-card {
-    width: min(340px, 100%);
+    grid-area: note;
+    position: relative;
+    inset: auto;
+    justify-self: center;
+    width: min(100%, 400px);
+    aspect-ratio: auto;
+    margin-top: 1rem;
+    transform: rotate(-1.5deg);
+  }
+
+  .doily-inner {
+    height: auto;
+    padding: 6rem 2rem 3rem;
+  }
+
+  .doily-text {
+    font-size: 1.55rem;
+  }
+}
+
+/* keeps the single column centred on tablets */
+@media (max-width: 850px) {
+  .main-content > .about {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* the note gets taller on very small phones, so the seal does too */
+@media (max-width: 360px) {
+  .doily-inner {
+    padding: 7.5rem 1.75rem 3rem;
   }
 }

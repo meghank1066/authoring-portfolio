@@ -1046,7 +1046,7 @@ body.recruiter-mode .projects-grid {
 
 .cv-links a {
     font-family: "Space Mono", monospace;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -1072,20 +1072,20 @@ body.recruiter-mode .projects-grid {
 
 .cv-intro {
     font-family: "Gelica";
-    font-size: 15px;
+    font-size: 14px;
     margin-bottom: 12px;
 }
 
 .cv-meta {
     font-family: "Gelica";
-    font-size: 13px;
+    font-size: 14px;
     letter-spacing: 0.05em;
     color: var(--date);
 }
 
 .cv-label {
     font-family: "Space Mono", monospace;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 400;
     letter-spacing: 0.25em;
     text-transform: uppercase;
@@ -1110,19 +1110,19 @@ body.recruiter-mode .projects-grid {
 }
 
 .cv-title {
-    font-size: 20px;
+    font-size: 22px;
 }
 
 .cv-sub {
     font-family: "Space Mono", monospace;
-    font-size: 13px;
+    font-size: 14px;
     margin-top: 4px;
     opacity: 0.8;
 }
 
 .cv-date {
     font-family: "Space Mono", monospace;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--date);
     white-space: nowrap;
 }
@@ -1140,12 +1140,12 @@ body.recruiter-mode .projects-grid {
 }
 
 .cv-work-title {
-    font-size: 28px;
+    font-size: 22px;
 }
 
 .cv-tags {
     font-family: "Space Mono", monospace;
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--date);
@@ -1154,7 +1154,7 @@ body.recruiter-mode .projects-grid {
 
 .cv-arrow {
     font-family: "Space Mono", monospace;
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 0.1em;
     color: var(--accent);
     white-space: nowrap;
@@ -1338,4 +1338,85 @@ iframe {
 .sporex-content,
 .content-container {
     min-width: 0;
+}
+
+/* homepage ladybug trail on phones: stays at the top with a name under each stop */
+@media (max-width: 800px) {
+    .labelled-trail {
+        display: flex;
+        width: auto;
+        height: 60px;
+        margin: 0 -1rem 1rem;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(34, 34, 34, 0.15);
+    }
+
+    .labelled-trail .h-ladybug-marker {
+        top: 20px;
+    }
+
+    .labelled-trail .h-crawl-stop {
+        position: relative;
+        text-decoration: none;
+    }
+
+    /* bigger invisible tap area around each small dot */
+    .labelled-trail .h-crawl-stop::before {
+        content: "";
+        position: absolute;
+        top: -16px;
+        left: 50%;
+        width: 88px;
+        height: 60px;
+        transform: translateX(-50%);
+    }
+
+    .labelled-trail .h-crawl-stop::after {
+        content: attr(aria-label);
+        position: absolute;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        line-height: 1;
+        white-space: nowrap;
+        color: var(--text);
+    }
+
+    /* first and last names line up with the screen edges */
+    .labelled-trail .h-crawl-stop:first-child::before,
+    .labelled-trail .h-crawl-stop:first-child::after {
+        left: -8px;
+        transform: none;
+    }
+
+    .labelled-trail .h-crawl-stop:last-child::before,
+    .labelled-trail .h-crawl-stop:last-child::after {
+        left: auto;
+        right: -8px;
+        transform: none;
+    }
+
+    .labelled-trail .h-crawl-stop:last-child::before {
+        width: 120px;
+    }
+
+    .labelled-trail .h-crawl-stop.active {
+        transform: none;
+    }
+
+    .labelled-trail .h-crawl-stop.active::after {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    #home {
+        scroll-margin-top: -1rem; /* skips the page padding so the trail lands at the very top */
+    }
+
+    #about,
+    #sightings {
+        scroll-margin-top: 60px;
+    }
 }
