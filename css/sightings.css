@@ -1,14 +1,15 @@
 /* Ladybug Sightings - visitor cards */
 
 :root {
+  /* the softest each colour can go with white writing still readable on it */
   --c-red: #B5222F;
-  --c-green: #bacdbb;
-  --c-purple: #c7e3f7;
-  --c-moss: #ffbd7b;
-  --c-yellow: #fffcb1;
-  --c-blue: #e3b3dd;
-  --c-pink: #afa7ff;
-  --c-teal: #42979f; /* display only: Meghan's first gardener card */
+  --c-green: #769f79;
+  --c-purple: #5c9bc5;
+  --c-moss: #d08048;
+  --c-yellow: #ca942c;
+  --c-blue: #c07fb9;
+  --c-pink: #938bdd;
+  --c-teal: #4fa1a8; /* display only: Meghan's first gardener card */
   --background-color: #F7D6DD;
   --text: #2B2A1E;
   --ink: #1d1d1b;
@@ -183,10 +184,6 @@
   --c: var(--c-teal);
 }
 
-.vcard[data-color="teal"] .sig path {
-  stroke: var(--ink);
-}
-
 .gallery .vcard:hover {
   transform: translateY(-3px);
   box-shadow: 0 14px 30px rgb(0 0 0 / 14%);
@@ -221,14 +218,36 @@
   position: absolute;
   inset: 0;
   padding: 6.4cqw 7.4cqw;
-  color: var(--ink);
+  color: white;
 }
+
+/* the visitor's insect as a faded silhouette of tiny dots, running off the edge of the card.
+   a few dots in each drawing are brighter, so it sparkles */
+.vcard .dots {
+  --dots: url("../images/dots/ladybug.svg");
+  position: absolute;
+  top: 3cqw;
+  right: -5cqw;
+  width: 62cqw;
+  height: 62cqw;
+  pointer-events: none;
+  background: white;
+  mask: var(--dots) center / contain no-repeat;
+}
+
+.vcard .dots[data-insect="bee"] { --dots: url("../images/dots/bee.svg"); }
+.vcard .dots[data-insect="butterfly"] { --dots: url("../images/dots/butterfly.svg"); }
+.vcard .dots[data-insect="dragonfly"] { --dots: url("../images/dots/dragonfly.svg"); }
+.vcard .dots[data-insect="grasshopper"] { --dots: url("../images/dots/grasshopper.svg"); }
+.vcard .dots[data-insect="spider"] { --dots: url("../images/dots/spider.svg"); }
+.vcard .dots[data-insect="firefly"] { --dots: url("../images/dots/firefly.svg"); }
+.vcard .dots[data-insect="gardener"] { --dots: url("../images/dots/gardener.svg"); }
 
 .vcard h3 {
   position: relative;
   margin: 0 0 8.4cqw;
-  font: 400 6.4cqw/1.1 var(--serif);
-  color: var(--ink);
+  font: 300 6.6cqw/1.1 Gelica, var(--serif);
+  color: white;
 }
 
 .vcard .lbl {
@@ -237,14 +256,14 @@
   font: 400 3.4cqw/1.3 var(--mono);
   letter-spacing: .1em;
   text-transform: uppercase;
-  opacity: .6;
+  opacity: .9;
 }
 
 .vcard .val {
   position: relative;
   max-width: 62cqw;
  margin: 0.4cqw 0 5cqw;
-  font: 400 4.7cqw/1.3 var(--mono);
+  font: 500 4.7cqw/1.3 var(--mono);
   letter-spacing: .08em;
   text-transform: uppercase;
 
@@ -260,7 +279,7 @@
   margin: 0;
   font: 400 3.4cqw/1 var(--mono);
   letter-spacing: .1em;
-  opacity: .6;
+  opacity: .9;
 }
 
 .vcard .x {
@@ -301,8 +320,9 @@
 
 .vcard .sig path {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 0.010;
+  stroke: white;
+  stroke-width: .75cqw;
+  vector-effect: non-scaling-stroke;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

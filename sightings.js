@@ -151,6 +151,7 @@ function cardHTML(card) {
     <article class="vcard" data-color="${escapeHtml(color)}">
     
       <div class="face">
+        <span class="dots" data-insect="${escapeHtml(insectLabel)}" aria-hidden="true"></span>
         <h3>Meghan's Meadow</h3>
 
         <p class="lbl">Little visitor</p>
