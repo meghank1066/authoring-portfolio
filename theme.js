@@ -30,10 +30,41 @@
     document.querySelector(".theme-toggle")?.setAttribute("aria-pressed", theme === "dark");
   };
 
+  // the sky changes slowly when someone clicks the sun or moon (older browsers just switch)
+  const changeSky = (theme) => {
+    const change = () => {
+      show(theme);
+      document.dispatchEvent(new CustomEvent("themechange"));
+    };
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || calm) return change();
+
+    const name = theme === "dark" ? "night-falling" : "sun-rising";
+    root.classList.add(name);
+    document.startViewTransition(change).finished.finally(() => root.classList.remove(name));
+  };
+
+  // a few fireflies, each with its own spot, path and speed
+  const addFireflies = () => {
+    const between = (min, max) => min + Math.random() * (max - min);
+    const sky = document.createElement("div");
+    sky.className = "fireflies";
+    sky.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < (window.innerWidth > 800 ? 14 : 8); i++) {
+      const fly = document.createElement("i");
+      fly.style.cssText = `left:${between(3, 95)}%; top:${between(5, 92)}%;
+        --x:${between(-130, 130)}px; --y:${between(-110, 110)}px;
+        --drift:${between(9, 17)}s; --glow:${between(4, 8)}s; --wait:${between(-1, 4)}s`;
+      sky.append(fly);
+    }
+    document.body.append(sky);
+  };
+
   show(savedPick() || (deviceIsDark && isNight(new Date()) ? "dark" : "light"));
 
   document.addEventListener("DOMContentLoaded", () => {
     show(root.dataset.theme);
+    addFireflies();
 
     // tells the ladybug trail when it's stuck to the top, so the fade behind it can show
     const trail = document.querySelector(".horizontal-crawl-container");
@@ -42,8 +73,9 @@
     checkTrail();
 
     document.querySelector(".theme-toggle")?.addEventListener("click", () => {
+      if (root.matches(".night-falling, .sun-rising")) return; // let the sky finish first
       const next = root.dataset.theme === "dark" ? "light" : "dark";
-      show(next);
+      changeSky(next);
       try {
         localStorage.setItem("themePick", JSON.stringify({ theme: next, until: nextChange(new Date()) }));
         localStorage.removeItem("theme"); // old version of this setting

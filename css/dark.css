@@ -116,7 +116,7 @@
 /* drawings */
 
 [data-theme="dark"] .logo-mark { content: url("../images/logo-bee-flower-night.svg"); }
-[data-theme="dark"] .sidebar-img { content: url("../images/cat-window-night.webp"); }
+[data-theme="dark"] img.sidebar-img { content: url("../images/cat-window-night.webp"); }
 [data-theme="dark"] .footer-img { content: url("../images/garden-night.webp"); }
 
 /* lines and borders */
@@ -300,3 +300,77 @@
 .theme-toggle .sun { display: none; }
 [data-theme="dark"] .theme-toggle .sun { display: block; }
 [data-theme="dark"] .theme-toggle .moon { display: none; }
+
+/* fireflies: only out at night, and behind everything */
+
+.fireflies { display: none; }
+
+[data-theme="dark"] .fireflies {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fireflies i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f4f9ff;
+  box-shadow: 0 0 8px 3px rgb(190 222 255 / 75%), 0 0 22px 8px rgb(140 190 255 / 35%);
+  opacity: 0;
+  animation:
+    firefly-drift var(--drift) ease-in-out var(--wait) infinite alternate,
+    firefly-glow var(--glow) ease-in-out var(--wait) infinite;
+}
+
+@keyframes firefly-drift {
+  33% { transform: translate(calc(var(--x) * 0.7), calc(var(--y) * -0.4)); }
+  66% { transform: translate(calc(var(--x) * 0.2), calc(var(--y) * 0.8)); }
+  100% { transform: translate(var(--x), var(--y)); }
+}
+
+@keyframes firefly-glow {
+  0%, 100% { opacity: 0; }
+  35%, 60% { opacity: 0.9; }
+}
+
+/* clicking the moon: night falls from the top of the page. clicking the sun: morning comes up from the bottom */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.night-falling::view-transition-new(root),
+.sun-rising::view-transition-new(root) {
+  mask-size: 100% 300%;
+  mask-repeat: no-repeat;
+  animation: sky 2.4s cubic-bezier(0.45, 0.05, 0.4, 1) both;
+}
+
+.night-falling::view-transition-new(root) {
+  mask-image: linear-gradient(#000 33.4%, transparent 66.6%);
+  --from: 0 100%;
+  --to: 0 0%;
+}
+
+.sun-rising::view-transition-new(root) {
+  mask-image: linear-gradient(transparent 33.4%, #000 66.6%);
+  --from: 0 0%;
+  --to: 0 100%;
+  animation-duration: 1.8s;
+}
+
+@keyframes sky {
+  from { mask-position: var(--from); }
+  to { mask-position: var(--to); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fireflies i { animation: none; opacity: 0.5; }
+}
