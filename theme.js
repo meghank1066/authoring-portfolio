@@ -1,26 +1,39 @@
-// dark mode: follows the visitor's device until they pick a side, then remembers it
+// pink by default. it only goes dark by itself when it's between 7pm and 7am on the visitor's own clock
+// AND their device is set to dark mode. anyone can still click the moon whenever they like
 // (runs in the head so the page never flashes pink first)
 (() => {
+  const NIGHT_STARTS = 19; // 7pm
+  const NIGHT_ENDS = 7;    // 7am
+
   const root = document.documentElement;
-  const device = window.matchMedia("(prefers-color-scheme: dark)");
+  const isNight = (now) => now.getHours() >= NIGHT_STARTS || now.getHours() < NIGHT_ENDS;
 
-  let picked = null; // only needed if the browser won't let us save the choice
+  const deviceIsDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-  const saved = () => {
-    try { return localStorage.getItem("theme") || picked; } catch { return picked; }
+  // the next 7am or 7pm. a visitor's own pick lasts until then
+  const nextChange = (now) => {
+    const next = new Date(now);
+    next.setHours(isNight(now) ? NIGHT_ENDS : NIGHT_STARTS, 0, 0, 0);
+    if (next <= now) next.setDate(next.getDate() + 1);
+    return next.getTime();
   };
 
-  const apply = () => {
-    const dark = (saved() || (device.matches ? "dark" : "light")) === "dark";
-    root.dataset.theme = dark ? "dark" : "light";
-    document.querySelector(".theme-toggle")?.setAttribute("aria-pressed", dark);
+  const savedPick = () => {
+    try {
+      const pick = JSON.parse(localStorage.getItem("themePick"));
+      return pick && Date.now() < pick.until ? pick.theme : null;
+    } catch { return null; }
   };
 
-  apply();
-  device.addEventListener("change", apply);
+  const show = (theme) => {
+    root.dataset.theme = theme;
+    document.querySelector(".theme-toggle")?.setAttribute("aria-pressed", theme === "dark");
+  };
+
+  show(savedPick() || (deviceIsDark && isNight(new Date()) ? "dark" : "light"));
 
   document.addEventListener("DOMContentLoaded", () => {
-    apply();
+    show(root.dataset.theme);
 
     // tells the ladybug trail when it's stuck to the top, so the fade behind it can show
     const trail = document.querySelector(".horizontal-crawl-container");
@@ -30,9 +43,11 @@
 
     document.querySelector(".theme-toggle")?.addEventListener("click", () => {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
-      picked = next;
-      try { localStorage.setItem("theme", next); } catch { /* private browsing */ }
-      apply();
+      show(next);
+      try {
+        localStorage.setItem("themePick", JSON.stringify({ theme: next, until: nextChange(new Date()) }));
+        localStorage.removeItem("theme"); // old version of this setting
+      } catch { /* private browsing */ }
     });
   });
 })();
