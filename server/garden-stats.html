@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Garden stats</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-bee-flower-white-32.png">
+  <style>
+    @font-face {
+      font-family: 'Gelica';
+      src: url('/fonts/Gelica-Light.woff2') format('woff2');
+      font-weight: 300;
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      padding: 4rem 1rem;
+      background: #F7D6DD;
+      color: #2B2A1E;
+      font: 300 1rem/1.5 'Gelica', Georgia, serif;
+    }
+
+    main {
+      max-width: 760px;
+      margin: auto;
+      padding: 2.5rem 2rem 2rem;
+      background: #FFFBF4;
+      border: 2px dashed rgb(43 42 30 / 60%);
+      border-radius: 16px;
+    }
+
+    h1 { font-size: 2rem; font-weight: 300; line-height: 1.2; }
+    h2 { margin: 2.5rem 0 1rem; font-size: 1.3rem; font-weight: 300; }
+
+    .today { display: flex; align-items: baseline; gap: .8rem; margin-top: 1rem; }
+    .today strong { color: #B5222F; font-size: 5rem; font-weight: 300; line-height: 1; }
+    .today span { font-size: 1.2rem; }
+    .totals { margin-top: .5rem; color: #64614B; }
+
+    .chart { position: relative; padding-top: 1.5rem; }
+    .top-line { position: absolute; top: 0; right: 0; left: 0; border-bottom: 1px solid rgb(43 42 30 / 15%); color: #64614B; font-size: .85rem; }
+    .bars { display: flex; height: 160px; border-bottom: 1px solid #2B2A1E; }
+    .bar { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; }
+    .bar i { width: min(14px, calc(100% - 2px)); border-radius: 4px 4px 0 0; background: #B5222F; }
+    .bar:hover { background: rgb(181 34 47 / 10%); }
+    .ends { display: flex; justify-content: space-between; margin-top: .4rem; color: #64614B; font-size: .85rem; }
+    .picked { min-height: 1.5rem; margin-top: .6rem; }
+
+    .pages { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem 1rem; align-items: center; padding: 0; list-style: none; }
+    .pages li { display: contents; }
+    .pages i { height: 10px; min-width: 3px; border-radius: 0 4px 4px 0; background: #B5222F; }
+
+    details { margin-top: 2rem; }
+    summary { cursor: pointer; }
+    table { width: 100%; margin-top: .8rem; border-collapse: collapse; }
+    th, td { padding: .4rem 0; border-bottom: 1px solid rgb(43 42 30 / 15%); font-weight: 300; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+
+    .note { margin-top: 2rem; color: #64614B; font-size: .9rem; }
+
+    @media (max-width: 500px) {
+      main { padding-inline: 1.2rem; }
+      .today strong { font-size: 4rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Garden stats</h1>
+    <div id="stats"><p>Counting...</p></div>
+    <p class="note">Visits from this browser aren't counted, so you won't add to your own numbers.</p>
+  </main>
+
+  <script>
+    // only i know this page, so any browser that opens it is mine: leave it out of the count
+    try { localStorage.setItem('skipCount', '1'); } catch {}
+
+    const box = document.getElementById('stats');
+    const plural = (n, word) => `${n.toLocaleString('en-IE')} ${word}${n === 1 ? '' : 's'}`;
+    const nice = day => new Date(day + 'T12:00:00Z').toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' });
+    const sum = (list, key) => list.reduce((total, d) => total + (d[key] || 0), 0);
+
+    // the 30 days up to today, with empty days filled in as 0
+    function lastThirty(today, days) {
+      const byDay = Object.fromEntries(days.map(d => [d._id, d]));
+      return Array.from({ length: 30 }, (_, i) => {
+        const date = new Date(today + 'T12:00:00Z');
+        date.setUTCDate(date.getUTCDate() - 29 + i);
+        const id = date.toISOString().slice(0, 10);
+        return byDay[id] || { _id: id, visitors: 0, views: 0 };
+      });
+    }
+
+    const pageLabel = page => page === 'index' ? 'home' : page.replaceAll('-', ' ');
+
+    function show({ today, days }) {
+      const month = lastThirty(today, days);
+      const now = month[29];
+      const top = Math.max(1, ...month.map(d => d.visitors));
+
+      const pages = {};
+      month.forEach(d => Object.entries(d.pages || {}).forEach(([p, n]) => { pages[p] = (pages[p] || 0) + n; }));
+      const ranked = Object.entries(pages).sort((a, b) => b[1] - a[1]);
+
+      box.innerHTML = `
+        <p class="today"><strong>${now.visitors}</strong><span>${now.visitors === 1 ? 'visitor' : 'visitors'} today</span></p>
+        <p class="totals">${plural(sum(month.slice(-7), 'visitors'), 'visitor')} in the last 7 days, ${sum(days, 'visitors').toLocaleString('en-IE')} since counting began</p>
+
+        <h2>Visitors each day</h2>
+        <div class="chart" aria-hidden="true">
+          <span class="top-line">${top}</span>
+          <div class="bars">${month.map((d, i) => `<div class="bar" data-i="${i}"><i style="height:${d.visitors / top * 100}%"></i></div>`).join('')}</div>
+          <div class="ends"><span>${nice(month[0]._id)}</span><span>today</span></div>
+          <p class="picked"></p>
+        </div>
+
+        ${ranked.length ? `<h2>Most opened pages, last 30 days</h2>
+        <ul class="pages">${ranked.map(([p, n]) => `<li><span>${pageLabel(p)}</span><i style="width:${n / ranked[0][1] * 100}%"></i><span>${n}</span></li>`).join('')}</ul>` : ''}
+
+        <details>
+          <summary>See every day as a list</summary>
+          <table>
+            <thead><tr><th>Day</th><th>Visitors</th><th>Pages opened</th></tr></thead>
+            <tbody>${[...month].reverse().map(d => `<tr><td>${nice(d._id)}</td><td>${d.visitors}</td><td>${d.views}</td></tr>`).join('')}</tbody>
+          </table>
+        </details>`;
+
+      // hover or tap a day to read it
+      const picked = box.querySelector('.picked');
+      const read = d => { picked.textContent = `${nice(d._id)}: ${plural(d.visitors, 'visitor')}, ${plural(d.views, 'page')} opened`; };
+      read(now);
+      const point = event => {
+        const bar = event.target.closest('.bar');
+        if (bar) read(month[bar.dataset.i]);
+      };
+      box.querySelector('.bars').addEventListener('pointerover', point);
+      box.querySelector('.bars').addEventListener('click', point);
+    }
+
+    fetch('/api/garden-stats')
+      .then(res => { if (!res.ok) throw new Error(); return res.json(); })
+      .then(show)
+      .catch(() => { box.innerHTML = '<p>Could not load the numbers right now. Try refreshing.</p>'; });
+  </script>
+</body>
+
+</html>
