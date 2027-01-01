@@ -1,0 +1,302 @@
+/* night garden: dark mode. theme.js puts data-theme="dark" on <html> */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background-color: #101d30;
+  --box-color: #101d30;
+  --text: #eaf2fc;
+  --text-primary: #eaf2fc;
+  --text-muted: #b9c49a;
+  --date: #a9bacb;
+  --card-bg: #f4f8fd;
+  --text-light: #eaf2fc;
+  --text-header-box: #f4f8fd;
+  --status-text: #eaf2fc;
+  --badge: #d5e1ee;
+  --border-badge: #c6d4e3;
+  --ink: #eaf2fc;
+  --sand: rgb(255 255 255 / 10%);
+
+  /* at night the red becomes moonlit blue behind things, and rose for writing */
+  --accent: #27476a;
+  --rose: #ffa3b1;
+  --project-card: #27476a;
+  --inner-frame: #27476a;
+
+  /* patch notes sit a shade above the page */
+  --log-bg: #1b3049;
+  --log-date: #a9bacb;
+  --history: #55708c;
+
+  /* bug log cards, a touch dimmer */
+  --c-red: #a8475f;
+  --c-green: #648a68;
+  --c-purple: #4b85ab;
+  --c-moss: #b56c3a;
+  --c-yellow: #b08026;
+  --c-blue: #a86ba2;
+  --c-pink: #7b73c4;
+  --c-teal: #438d93;
+}
+
+/* night sky: navy fading to teal, with soft pools of light */
+
+[data-theme="dark"],
+[data-theme="dark"] body {
+  background-color: #101d30;
+}
+
+[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 22%, rgb(52 92 170 / 30%), transparent 38%),
+    radial-gradient(circle at 78% 20%, rgb(190 110 130 / 13%), transparent 36%),
+    radial-gradient(circle at 55% 82%, rgb(60 140 150 / 20%), transparent 42%),
+    linear-gradient(#0d182b, #1a2f3f);
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] .sidebar-nav,
+[data-theme="dark"] .hero-img-container,
+[data-theme="dark"] section {
+  background-color: transparent;
+}
+
+/* no box behind the ladybug trail, just a soft fade once things scroll under it */
+[data-theme="dark"] .horizontal-crawl-container {
+  background-color: transparent;
+  border-bottom: none;
+}
+
+[data-theme="dark"] .horizontal-crawl-container::before {
+  content: "";
+  position: absolute;
+  inset: 0 -2rem -26px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(#101c31 60%, transparent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+[data-theme="dark"] .horizontal-crawl-container.is-stuck::before { opacity: 1; }
+
+@media (max-width: 800px) {
+  [data-theme="dark"] .horizontal-crawl-container::before { inset-inline: 0; }
+}
+
+/* a thin moonlit edge on the cards */
+[data-theme="dark"] .project-item,
+[data-theme="dark"] .nav1,
+[data-theme="dark"] .latest-bug-log {
+  box-shadow: inset 0 0 0 1px rgb(190 215 240 / 12%), 0 10px 28px rgb(0 0 0 / 22%);
+}
+
+/* moonlight in the cat's window and the garden */
+[data-theme="dark"] .sidebar-img {
+  background: radial-gradient(ellipse 30% 42% at 50% 52%, rgb(150 195 255 / 36%), transparent);
+}
+
+/* smaller glow for the smaller cat on short screens */
+@media (max-height: 800px) {
+  [data-theme="dark"] .sidebar-img {
+    background: radial-gradient(ellipse 17% 42% at 50% 52%, rgb(150 195 255 / 36%), transparent);
+  }
+}
+
+[data-theme="dark"] .footer-img {
+  background: radial-gradient(ellipse 15% 46% at 52% 66%, rgb(150 195 255 / 36%), transparent);
+}
+
+/* drawings */
+
+[data-theme="dark"] .logo-mark { content: url("../images/logo-bee-flower-night.svg"); }
+[data-theme="dark"] .sidebar-img { content: url("../images/cat-window-night.webp"); }
+[data-theme="dark"] .footer-img { content: url("../images/garden-night.webp"); }
+
+/* lines and borders */
+
+[data-theme="dark"] .sidebar-nav,
+[data-theme="dark"] .sidebar-socials,
+[data-theme="dark"] .labelled-trail,
+[data-theme="dark"] .cv-label,
+[data-theme="dark"] .cv-row {
+  border-color: rgb(234 242 252 / 18%);
+}
+
+/* rose writing */
+
+[data-theme="dark"] .recruiter-button,
+[data-theme="dark"] .cv-links a {
+  color: var(--rose);
+  border-color: var(--rose);
+}
+
+[data-theme="dark"] .recruiter-button {
+  color: #fff;
+  border-color: #fff;
+  background: rgb(255 255 255 / 6%);
+}
+
+[data-theme="dark"] .cv-links a {
+  color: #fff;
+  border-color: #fff;
+}
+
+[data-theme="dark"] .recruiter-button:hover,
+[data-theme="dark"] .cv-links a:hover {
+  color: var(--card-bg);
+  background: var(--accent);
+}
+
+[data-theme="dark"] .nav1 {
+  --hover-bg: rgb(255 255 255 / 20%);
+}
+
+[data-theme="dark"] .sidebar-socials a {
+  color: #fff;
+  opacity: 1;
+}
+
+[data-theme="dark"] .sidebar-socials a:hover {
+  text-shadow: 0 0 6px rgb(190 220 255 / 90%), 0 0 18px rgb(140 190 255 / 90%);
+}
+
+[data-theme="dark"] .cv-work:hover,
+[data-theme="dark"] .cv-arrow {
+  color: var(--rose);
+}
+
+/* the part you're on lights up like a firefly */
+
+[data-theme="dark"] .h-crawl-stop.active,
+[data-theme="dark"] .nav-links a.is-active .arrow {
+  background-color: #f4f9ff;
+  border-color: #f4f9ff;
+  animation: firefly 2.6s ease-in-out infinite;
+}
+
+@keyframes firefly {
+  0%, 100% { box-shadow: 0 0 5px 1px rgb(200 228 255 / 75%), 0 0 14px 4px rgb(140 190 255 / 35%); }
+  50% { box-shadow: 0 0 8px 3px rgb(215 235 255 / 95%), 0 0 26px 10px rgb(140 190 255 / 55%); }
+}
+
+[data-theme="dark"] .nav-links a.is-active {
+  color: #fff;
+  background: radial-gradient(ellipse 75% 180% at 92% 50%, rgb(160 205 255 / 38%), rgb(160 205 255 / 9%));
+  text-shadow: 0 0 14px rgb(180 215 255 / 80%);
+}
+
+/* the arrow becomes the firefly */
+[data-theme="dark"] .nav-links a.is-active .arrow {
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  font-size: 0;
+}
+
+@media (max-width: 800px) {
+  [data-theme="dark"] .labelled-trail .h-crawl-stop::after {
+    color: rgb(234 242 252 / 68%);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+  }
+
+  [data-theme="dark"] .labelled-trail .h-crawl-stop.active::after {
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 0 6px rgb(190 220 255 / 90%), 0 0 18px rgb(140 190 255 / 90%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="dark"] .h-crawl-stop.active,
+  [data-theme="dark"] .nav-links a.is-active .arrow { animation: none; box-shadow: 0 0 8px 3px rgb(200 228 255 / 80%); }
+}
+
+[data-theme="dark"] .bug-log-h1 { color: var(--text); }
+[data-theme="dark"] .footer { background-color: transparent; border-color: transparent; }
+
+/* about: the photo, card and stamps are paper, so they stay as they are */
+
+[data-theme="dark"] .handwritten-eyebrow,
+[data-theme="dark"] .handwritten-title,
+[data-theme="dark"] .about-paragraph,
+[data-theme="dark"] .birth-year,
+[data-theme="dark"] .annotation-text {
+  color: var(--text);
+}
+
+[data-theme="dark"] .hand-arrow path { stroke: var(--text); }
+
+[data-theme="dark"] .pink-highlight {
+  background-color: #7d4459;
+  color: #fff;
+}
+
+/* bug log */
+
+[data-theme="dark"] .vcard::before {
+  /* soft glow behind the dots, like fireflies */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 76% 30%, rgb(205 228 255 / 22%), transparent 46%);
+}
+
+[data-theme="dark"] .btn-dark {
+  background: #eaf2fc;
+  color: #101d30;
+}
+
+[data-theme="dark"] .name-row input {
+  background: #1b3049;
+  color: var(--text);
+}
+
+[data-theme="dark"] .name-row input:focus { box-shadow: 0 0 0 2px var(--rose); }
+[data-theme="dark"] .seg button.on { background: rgb(255 255 255 / 22%); }
+[data-theme="dark"] .editor-error { color: var(--rose); }
+
+/* sun / moon switch */
+
+/* sits at the end of the GitHub / LinkedIn / Resume row */
+.sidebar-socials:has(.theme-toggle) {
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -11px; /* big enough to tap without making the row taller */
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.theme-toggle:hover { background: rgb(255 255 255 / 35%); }
+[data-theme="dark"] .theme-toggle:hover { background: rgb(255 255 255 / 12%); }
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.theme-toggle .sun { display: none; }
+[data-theme="dark"] .theme-toggle .sun { display: block; }
+[data-theme="dark"] .theme-toggle .moon { display: none; }
