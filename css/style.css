@@ -1,5 +1,6 @@
 /* css root colours */
 :root {
+    color-scheme: only light; /* always bright, even if a device or browser tries to darken pages */
     --background-color: #F7D6DD;
     --text: #2B2A1E;
     --box-color: #F7D6DD;
@@ -1353,6 +1354,42 @@ iframe {
 .sporex-content,
 .content-container {
     min-width: 0;
+}
+
+/* project covers on phones: fill the card and always show the whole picture */
+@media (max-width: 800px) {
+    .item-image-wrapper {
+        display: block;
+        position: relative;
+        padding: 0;
+        background-color: transparent;
+    }
+
+    /* pinned to the box, because iPhones can measure percentage heights differently */
+    .item-image-frame {
+        position: absolute;
+        inset: 0;
+        width: auto;
+        height: auto;
+        border-radius: 14px;
+    }
+
+    .item-image-wrapper img {
+        position: absolute;
+        inset: 0;
+        object-fit: contain;
+        border-radius: 14px;
+    }
+
+    /* white covers that aren't quite the same shape as the box */
+    .item-image-wrapper img.white-cover {
+        background: #fff;
+    }
+
+    /* a tap counts as a hover on phones, so don't let it zoom the edges off */
+    .project-item:hover .item-image-wrapper img:not([class*="zoom-cover"]) {
+        transform: none;
+    }
 }
 
 /* homepage ladybug trail on phones: stays at the top with a name under each stop */

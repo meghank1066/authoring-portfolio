@@ -5,6 +5,7 @@
       "title": "SPOREX — A Mould Identification Tool",
       "description": "A web application developed for the Asthma Society of Ireland to help users identify mould types and health risks.",
       "image": "images/sporex_new/sporex-cover-fresh.png",
+      "imageClass": "white-cover",
       "href": "sporex.html",
       "badge": "Client Project",
       "metrics": [
@@ -73,6 +74,7 @@
       "title": "NEXSPACE — A Virtual Reality Experience",
       "description": "An immersive virtual reality experience built for Meta Quest using Unity and C#.",
       "image": "images/nexspace/nexspace-cover-white.png",
+      "imageClass": "white-cover",
       "href": "nexspace.html",
       "badge": "VR Project",
       "metrics": [
@@ -141,6 +143,7 @@
       "title": "Nintendo UX/UI Redesign",
       "description": "Reimagining navigation, discoverability and accessibility across Nintendo's gaming ecosystem.",
       "image": "images/nintendo/nintendo-cover-white.png",
+      "imageClass": "white-cover",
       "href": "nintendo.html",
       "badge": "UI Redesign",
       "metrics": [

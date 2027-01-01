@@ -167,9 +167,11 @@
   text-shadow: 0 0 6px rgb(190 220 255 / 90%), 0 0 18px rgb(140 190 255 / 90%);
 }
 
-[data-theme="dark"] .cv-work:hover,
-[data-theme="dark"] .cv-arrow {
-  color: var(--rose);
+[data-theme="dark"] .cv-arrow { color: #fff; }
+
+[data-theme="dark"] .cv-work:hover {
+  color: #fff;
+  text-shadow: 0 0 18px rgb(140 190 255 / 70%);
 }
 
 /* the part you're on lights up like a firefly */
@@ -301,43 +303,6 @@
 [data-theme="dark"] .theme-toggle .sun { display: block; }
 [data-theme="dark"] .theme-toggle .moon { display: none; }
 
-/* fireflies: only out at night, and behind everything */
-
-.fireflies { display: none; }
-
-[data-theme="dark"] .fireflies {
-  display: block;
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.fireflies i {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #f4f9ff;
-  box-shadow: 0 0 8px 3px rgb(190 222 255 / 75%), 0 0 22px 8px rgb(140 190 255 / 35%);
-  opacity: 0;
-  animation:
-    firefly-drift var(--drift) ease-in-out var(--wait) infinite alternate,
-    firefly-glow var(--glow) ease-in-out var(--wait) infinite;
-}
-
-@keyframes firefly-drift {
-  33% { transform: translate(calc(var(--x) * 0.7), calc(var(--y) * -0.4)); }
-  66% { transform: translate(calc(var(--x) * 0.2), calc(var(--y) * 0.8)); }
-  100% { transform: translate(var(--x), var(--y)); }
-}
-
-@keyframes firefly-glow {
-  0%, 100% { opacity: 0; }
-  35%, 60% { opacity: 0.9; }
-}
-
 /* clicking the moon: night falls from the top of the page. clicking the sun: morning comes up from the bottom */
 
 ::view-transition-old(root),
@@ -371,6 +336,59 @@
   to { mask-position: var(--to); }
 }
 
+/* project pages */
+
+[data-theme="dark"] .compact-header-card {
+  background-color: #1b3049;
+  box-shadow: inset 0 0 0 1px rgb(190 215 240 / 12%), 0 10px 28px rgb(0 0 0 / 22%);
+}
+
+[data-theme="dark"] .carddata-card {
+  box-shadow: inset 0 0 0 1px rgb(190 215 240 / 12%), 0 10px 28px rgb(0 0 0 / 22%);
+}
+
+[data-theme="dark"] .badge-2 { border-color: rgb(190 215 240 / 30%); }
+
+[data-theme="dark"] .action-button {
+  color: #fff;
+  border-color: #fff;
+  background: rgb(255 255 255 / 6%);
+}
+
+[data-theme="dark"] .action-button:hover { background: var(--accent); }
+
+[data-theme="dark"] .case-study-section .body-text a { color: #fff; }
+
+/* the part you're on, same glow as the homepage trail */
+[data-theme="dark"] .timeline-item.active .node {
+  background-color: #f4f9ff;
+  border-color: #f4f9ff;
+  animation: firefly 2.6s ease-in-out infinite;
+}
+
+[data-theme="dark"] .label { opacity: 0.65; }
+
+[data-theme="dark"] .timeline-item.active .label,
+[data-theme="dark"] .timeline-item:hover .label { opacity: 1; }
+
+/* takes the glare off white charts and screenshots */
+[data-theme="dark"] .case-study-section img { filter: brightness(0.92); }
+
+/* how i built this */
+[data-theme="dark"] .token,
+[data-theme="dark"] .contrast-table { background-color: #1b3049; }
+
+[data-theme="dark"] .token,
+[data-theme="dark"] .token-swatch,
+[data-theme="dark"] .contrast-table,
+[data-theme="dark"] .contrast-table th,
+[data-theme="dark"] .contrast-table td,
+[data-theme="dark"] .palette-panel { border-color: rgb(234 242 252 / 18%); }
+
+[data-theme="dark"] .token-hex { color: var(--date); }
+[data-theme="dark"] .iteration-list { border-color: #55708c; }
+[data-theme="dark"] .iteration::before { background-color: #a9d0ff; }
+
 @media (prefers-reduced-motion: reduce) {
-  .fireflies i { animation: none; opacity: 0.5; }
+  [data-theme="dark"] .timeline-item.active .node { animation: none; }
 }

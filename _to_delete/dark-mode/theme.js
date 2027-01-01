@@ -44,27 +44,10 @@
     document.startViewTransition(change).finished.finally(() => root.classList.remove(name));
   };
 
-  // a few fireflies, each with its own spot, path and speed
-  const addFireflies = () => {
-    const between = (min, max) => min + Math.random() * (max - min);
-    const sky = document.createElement("div");
-    sky.className = "fireflies";
-    sky.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < (window.innerWidth > 800 ? 14 : 8); i++) {
-      const fly = document.createElement("i");
-      fly.style.cssText = `left:${between(3, 95)}%; top:${between(5, 92)}%;
-        --x:${between(-130, 130)}px; --y:${between(-110, 110)}px;
-        --drift:${between(9, 17)}s; --glow:${between(4, 8)}s; --wait:${between(-1, 4)}s`;
-      sky.append(fly);
-    }
-    document.body.append(sky);
-  };
-
   show(savedPick() || (deviceIsDark && isNight(new Date()) ? "dark" : "light"));
 
   document.addEventListener("DOMContentLoaded", () => {
     show(root.dataset.theme);
-    addFireflies();
 
     // tells the ladybug trail when it's stuck to the top, so the fade behind it can show
     const trail = document.querySelector(".horizontal-crawl-container");
